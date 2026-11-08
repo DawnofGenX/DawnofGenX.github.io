@@ -1,0 +1,112 @@
+// Source of truth: .hermes/evidence.md (probe 2026-11-08, live GitHub API).
+// Every entry below is copied verbatim from evidence.md. Nothing invented.
+
+export type Project = {
+  name: string;
+  kind: "PR" | "repo";
+  url: string;
+  impact: string;
+};
+
+/** External upstream PRs — all re-verified merged (evidence.md §A). */
+export const mergedPrs: Project[] = [
+  {
+    name: "tox-dev/filelock#827",
+    kind: "PR",
+    url: "https://github.com/tox-dev/filelock/pull/827",
+    impact: "Fixes the read-lock schema probe on older SQLite backends.",
+  },
+  {
+    name: "tox-dev/filelock#752",
+    kind: "PR",
+    url: "https://github.com/tox-dev/filelock/pull/752",
+    impact: "Read-write locks now honor instance-level defaults.",
+  },
+  {
+    name: "tox-dev/filelock#751",
+    kind: "PR",
+    url: "https://github.com/tox-dev/filelock/pull/751",
+    impact: "Marker file no longer drops live lock owners.",
+  },
+  {
+    name: "pypa/pipx#2041",
+    kind: "PR",
+    url: "https://github.com/pypa/pipx/pull/2041",
+    impact: "`pipx upgrade` stops misreporting local-path installs as latest.",
+  },
+  {
+    name: "pytest-dev/pytest-cov#765",
+    kind: "PR",
+    url: "https://github.com/pytest-dev/pytest-cov/pull/765",
+    impact: "Coverage config resolves from pytest's rootdir, not cwd.",
+  },
+  {
+    name: "python/importlib_metadata#546",
+    kind: "PR",
+    url: "https://github.com/python/importlib_metadata/pull/546",
+    impact: "Clearer errors for broken Distribution objects.",
+  },
+  {
+    name: "pydantic/pydantic-settings#1009",
+    kind: "PR",
+    url: "https://github.com/pydantic/pydantic-settings/pull/1009",
+    impact: "Bare `typing.Dict` no longer breaks the env settings source.",
+  },
+  {
+    name: "more-itertools/more-itertools#1309",
+    kind: "PR",
+    url: "https://github.com/more-itertools/more-itertools/pull/1309",
+    impact: "`bucket()` honors falsey validators.",
+  },
+  {
+    name: "bokeh/bokeh#15568",
+    kind: "PR",
+    url: "https://github.com/bokeh/bokeh/pull/15568",
+    impact: "Test tooling reports exact isort reorder targets.",
+  },
+];
+
+/** Shipped projects — evidence.md §C top picks. */
+export const tools: Project[] = [
+  {
+    name: "newstack",
+    kind: "repo",
+    url: "https://github.com/DawnofGenX/newstack",
+    impact:
+      "Zero-dependency stack scaffolder — every generated starter proven green in CI.",
+  },
+  {
+    name: "uartscope",
+    kind: "repo",
+    url: "https://github.com/DawnofGenX/uartscope",
+    impact:
+      "Wireshark for microcontrollers: real-time UART/I2C/SPI/CAN/Modbus telemetry, protocol decoders, alerts, session recording, MQTT bridge (FastAPI + NiceGUI).",
+  },
+  {
+    name: "vishwas",
+    kind: "repo",
+    url: "https://github.com/DawnofGenX/vishwas",
+    impact:
+      "Verification/safety platform (deepfake detection, malware analysis, govt-doc checks), zero-cloud CPU-only; ~27 merged self-PRs of measurement/hygiene fixes.",
+  },
+  {
+    name: "quant-regress",
+    kind: "repo",
+    url: "https://github.com/DawnofGenX/quant-regress",
+    impact:
+      "Fails CI when quantization costs task accuracy — regression testing for quantized models on CPU (PR #1: fp16/bf16 precision backends).",
+  },
+  {
+    name: "citesure",
+    kind: "repo",
+    url: "https://github.com/DawnofGenX/citesure",
+    impact:
+      "Local citation verifier (MCP server + CLI): checks sources actually say what LLMs claim; no cloud, no API keys.",
+  },
+];
+
+/** Headline counts, evidence.md §A (search author:DawnofGenX is:pr is:merged → TOTAL: 50). */
+export const stats = {
+  externalMergedPrs: 9,
+  totalMergedPrs: 50,
+};

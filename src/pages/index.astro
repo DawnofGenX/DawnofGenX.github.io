@@ -1,0 +1,307 @@
+---
+import { mergedPrs, tools, stats } from "../data/projects";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Priyansh Kansara — applied ML, CPU-only verification & telemetry tools in Python</title>
+    <meta
+      name="description"
+      content="Profile of Priyansh Kansara: applied ML, CPU-only verification and telemetry tools in Python, measured by 9 merged upstream OSS PRs and shipped projects."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main class="page" id="main">
+      <!-- ============ Hero (structure/tokens from /tmp/hero-probe, AA-verified) ============ -->
+      <header class="hero">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Verification&nbsp;·&nbsp;Telemetry&nbsp;·&nbsp;CPU-only</p>
+        <h1>Priyansh&nbsp;Kansara</h1>
+        <p class="lede">
+          Applied ML and <strong>CPU-only verification &amp; telemetry tools in Python</strong> —
+          proof-first engineering measured by merged OSS fixes and shipped tooling, not slideware.
+        </p>
+        <ul class="facts">
+          <li><b>{stats.externalMergedPrs}</b> merged upstream OSS PRs</li>
+          <li><b>{stats.totalMergedPrs}</b> merged PRs total</li>
+          <li>filelock · pipx · pytest-cov · bokeh</li>
+        </ul>
+        <p class="proof">
+          Selected work:
+          <a href="https://github.com/DawnofGenX/newstack">newstack</a>,
+          <a href="https://github.com/DawnofGenX/uartscope">uartscope</a>,
+          <a href="https://github.com/DawnofGenX/vishwas">vishwas</a> —
+          <a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a>
+        </p>
+      </header>
+
+      <!-- ============ Selected work with proof ============ -->
+      <section class="section" aria-labelledby="work-h">
+        <h2 id="work-h">Selected work with proof</h2>
+        <p class="section-lede">
+          {stats.externalMergedPrs} merged upstream fixes in Python's most-used libraries —
+          every one re-verified against the live GitHub API (<code>merged=true</code> + merge commit), not claimed.
+        </p>
+        <ul class="work-list">
+          {mergedPrs.map((pr) => (
+            <li class="work-item">
+              <a class="work-name" href={pr.url}>{pr.name}</a>
+              <span class="work-impact">{pr.impact}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- ============ Tools built ============ -->
+      <section class="section" aria-labelledby="tools-h">
+        <h2 id="tools-h">Tools built</h2>
+        <p class="section-lede">
+          Verification and telemetry projects, shipped and actively maintained.
+        </p>
+        <div class="tool-grid">
+          {tools.map((t) => (
+            <article class="tool-card">
+              <h3><a href={t.url}>{t.name}</a></h3>
+              <p>{t.impact}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ============ Principles / approach ============ -->
+      <section class="section" aria-labelledby="principles-h">
+        <h2 id="principles-h">Approach</h2>
+        <ul class="principles">
+          <li><b>Proof over claims.</b> Every number on this page traces to a live GitHub API probe; each PR carries a merge commit.</li>
+          <li><b>CPU-only by design.</b> Tooling that runs anywhere — no GPU, no cloud dependency, no API keys.</li>
+          <li><b>CI as the measure.</b> Generated starters are proven green in CI; quantization that costs accuracy fails the build.</li>
+          <li><b>Upstream first.</b> Fixes land in the libraries everyone uses — filelock, pipx, pytest-cov, bokeh — not just local forks.</li>
+        </ul>
+      </section>
+
+      <!-- ============ Contact ============ -->
+      <section class="section contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <ul class="contact-links">
+          <li><a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a></li>
+          <li><a href="https://github.com/DawnofGenX?tab=repositories">all repositories</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="page">
+        <p>Priyansh Kansara — verification &amp; telemetry tooling in Python. Evidence: <a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* ============ Frozen token system (.hermes/archive/index.html :root) ============ */
+  :root {
+    --bg:          #fbfbfd;
+    --bg-elev:     #ffffff;
+    --bg-sunken:   #f5f5f7;
+    --line:        #e5e5ea;
+    --line-strong: #d2d2d7;
+
+    --ink:         #1d1d1f;   /* 16.3:1 on --bg */
+    --ink-2:       #424245;   /* 9.7:1  */
+    --ink-3:       #6e6e73;   /* 4.9:1  — body-min, AA pass */
+    --ink-4:       #86868b;   /* large text / non-text only */
+
+    --accent:      #0d6f64;   /* accent-on-white 6.04:1 */
+    --accent-ink:  #0b5f55;   /* 7.3:1 on --bg */
+    --accent-wash: #e8f6f2;
+    --accent-line: #b6e2d8;
+
+    --r-sm: 8px; --r-md: 12px; --r-lg: 20px;
+    --sh-1: 0 1px 2px rgba(0,0,0,.05), 0 1px 8px rgba(0,0,0,.04);
+    --ease: cubic-bezier(.32,.72,0,1);
+
+    --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-base: 1.0625rem;
+    --t-lg: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
+    --t-xl: clamp(1.375rem, 1.2rem + .8vw, 1.875rem);
+    --t-2xl: clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
+    --t-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+
+    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem;
+    --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 5.5rem;
+
+    --measure: 36rem;
+    --page: 68rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0d; --bg-elev: #17171a; --bg-sunken: #101013;
+      --line: #2a2a2f; --line-strong: #3a3a41;
+      --ink: #f5f5f7; --ink-2: #c9c9ce; --ink-3: #9a9aa0; --ink-4: #7c7c82;
+      --accent: #3ddc97; --accent-ink: #6ee7b7;
+      --accent-wash: #0e2a22; --accent-line: #1d4c3c;
+      --sh-1: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+                 "Inter", system-ui, sans-serif;
+    font-size: var(--t-base); line-height: 1.55; letter-spacing: -.011em;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 var(--s-4);
+  }
+  .page { max-width: var(--page); margin: 0 auto; }
+
+  a { color: var(--accent-ink); text-underline-offset: .18em; }
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
+  }
+
+  .skip-link {
+    position: absolute; left: var(--s-4); top: -3rem; z-index: 10;
+    background: var(--bg-elev); border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm); padding: .5rem .9rem;
+    font-size: var(--t-sm); font-weight: 600; text-decoration: none;
+    transition: top .15s var(--ease);
+  }
+  .skip-link:focus-visible { top: var(--s-3); }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .9em; background: var(--bg-sunken);
+    border: 1px solid var(--line); border-radius: 4px; padding: .05em .35em;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(var(--s-7), 9vw, var(--s-9)) 0 var(--s-7); }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--accent-ink);
+    background: var(--accent-wash); border: 1px solid var(--accent-line);
+    padding: .3rem .7rem; border-radius: 999px;
+  }
+  .hero .eyebrow .dot {
+    width: .4rem; height: .4rem; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+  .hero h1 {
+    font-size: var(--t-3xl); line-height: 1.05; letter-spacing: -.032em;
+    font-weight: 700; margin: var(--s-4) 0; text-wrap: balance; max-width: 16ch;
+  }
+  .hero .lede {
+    font-size: var(--t-lg); color: var(--ink-2);
+    max-width: var(--measure); text-wrap: pretty;
+  }
+  .hero .lede strong { color: var(--ink); font-weight: 600; }
+  .facts {
+    list-style: none; display: flex; flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3); margin: var(--s-5) 0 0; padding: 0;
+  }
+  .facts li {
+    display: flex; align-items: center; gap: var(--s-2);
+    font-size: var(--t-sm); color: var(--ink-3);
+    background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: 999px; padding: .35rem .8rem;
+  }
+  .facts b { color: var(--ink-2); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .proof {
+    margin-top: var(--s-5); font-size: var(--t-sm); color: var(--ink-3);
+    max-width: var(--measure);
+  }
+  .proof a { font-weight: 600; }
+  @media (min-width: 48rem) {
+    .hero .lede { max-width: 44rem; }
+  }
+
+  /* ---------- sections ---------- */
+  .section { padding: var(--s-7) 0; border-top: 1px solid var(--line); }
+  .section h2 {
+    font-size: var(--t-xl); letter-spacing: -.022em; font-weight: 700;
+    text-wrap: balance;
+  }
+  .section-lede {
+    margin-top: var(--s-3); color: var(--ink-2);
+    max-width: var(--measure); text-wrap: pretty;
+  }
+
+  .work-list {
+    list-style: none; padding: 0; margin: var(--s-5) 0 0;
+    display: grid; gap: var(--s-2);
+  }
+  .work-item {
+    display: grid; gap: var(--s-1);
+    background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: var(--s-4) var(--s-5);
+    box-shadow: var(--sh-1);
+  }
+  .work-name { font-weight: 650; font-size: var(--t-sm); text-decoration: none; }
+  .work-name:hover { text-decoration: underline; }
+  .work-impact { color: var(--ink-2); font-size: var(--t-sm); }
+
+  .tool-grid {
+    margin-top: var(--s-5);
+    display: grid; gap: var(--s-4);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) {
+    .tool-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tool-card {
+    background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: var(--s-5);
+    box-shadow: var(--sh-1);
+  }
+  .tool-card h3 { font-size: var(--t-lg); letter-spacing: -.018em; }
+  .tool-card h3 a { text-decoration: none; }
+  .tool-card h3 a:hover { text-decoration: underline; }
+  .tool-card p {
+    margin-top: var(--s-2); color: var(--ink-2);
+    font-size: var(--t-sm); text-wrap: pretty;
+  }
+
+  .principles {
+    list-style: none; padding: 0; margin: var(--s-5) 0 0;
+    display: grid; gap: var(--s-3); max-width: var(--measure);
+  }
+  .principles li {
+    padding-left: var(--s-4); border-left: 3px solid var(--accent-line);
+    color: var(--ink-2);
+  }
+  .principles b { color: var(--ink); font-weight: 650; }
+
+  .contact-links {
+    list-style: none; padding: 0; margin: var(--s-5) 0 0;
+    display: flex; flex-wrap: wrap; gap: var(--s-3);
+  }
+  .contact-links a {
+    display: inline-block; font-weight: 600; font-size: var(--t-sm);
+    background: var(--accent-wash); border: 1px solid var(--accent-line);
+    color: var(--accent-ink); text-decoration: none;
+    border-radius: 999px; padding: .5rem 1rem;
+  }
+  .contact-links a:hover { border-color: var(--accent); }
+
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: var(--s-6) 0 var(--s-7);
+    margin-top: var(--s-6);
+  }
+  .footer p { font-size: var(--t-sm); color: var(--ink-3); }
+  .footer a { font-weight: 600; }
+</style>
