@@ -64,6 +64,18 @@ export const mergedPrs: Project[] = [
     url: "https://github.com/bokeh/bokeh/pull/15568",
     impact: "Test tooling reports exact isort reorder targets.",
   },
+  {
+    name: "bokeh/bokeh#15614",
+    kind: "PR",
+    url: "https://github.com/bokeh/bokeh/pull/15614",
+    impact: "Extension static root resolves correctly for symlinked installs.",
+  },
+  {
+    name: "bokeh/bokeh#15587",
+    kind: "PR",
+    url: "https://github.com/bokeh/bokeh/pull/15587",
+    impact: "Removes the deprecated bokeh-jinja Sphinx directive.",
+  },
 ];
 
 /** Shipped projects — evidence.md §C top picks. */
@@ -105,8 +117,8 @@ export const tools: Project[] = [
   },
 ];
 
-/** Headline counts, evidence.md §A (search author:DawnofGenX is:pr is:merged → TOTAL: 50). */
+/** Headline counts, re-verified live 2026-11-21 (search author:DawnofGenX is:pr is:merged → 55). */
 export const stats = {
-  externalMergedPrs: 9,
-  totalMergedPrs: 50,
+  externalMergedPrs: 11,
+  totalMergedPrs: 55,
 };
