@@ -1,0 +1,150 @@
+---
+// Privacy policy for the "Hermes" OAuth client used by https://dawnofgenx.github.io/.
+// Required by Google's OAuth consent screen configuration; states plainly what the
+// integration touches and where the data lives (one machine, no third parties).
+const updated = "2 December 2026";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy policy — Hermes</title>
+    <meta
+      name="description"
+      content="Privacy policy for Hermes, a personal automation tool that uses the YouTube Data API to upload videos to its operator's own channel."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Privacy policy</p>
+        <h1>Hermes</h1>
+        <p class="lede">
+          Hermes is a personal automation tool operated by Priyansh Kansara. It connects to a
+          single Google Account — the operator's own — to publish videos to that account's YouTube
+          channel. There are no other users, no customers, and no third parties involved.
+        </p>
+        <p class="meta">Last updated {updated}</p>
+      </header>
+
+      <section class="section">
+        <h2>What Hermes accesses</h2>
+        <p>
+          Hermes requests the <code>https://www.googleapis.com/auth/youtube</code> scope and calls
+          the YouTube Data API v3. It uses that access to:
+        </p>
+        <ul>
+          <li>upload video files to the operator's own channel;</li>
+          <li>set a video's title, description, tags, category and privacy status;</li>
+          <li>read back the operator's own channel and video metadata to confirm an upload landed.</li>
+        </ul>
+        <p>
+          Hermes does not read other channels' private data, does not read viewers' information,
+          and does not act on any account other than the one that authorised it.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>What Hermes stores</h2>
+        <p>
+          OAuth access and refresh tokens are written to a file with mode <code>0600</code> on the
+          operator's own machine. Video files and their metadata stay on that same machine until they
+          are uploaded. Nothing is copied to any third-party server, database or analytics service.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>What Hermes does not do</h2>
+        <ul>
+          <li>No data is sold, rented or shared with anyone.</li>
+          <li>No advertising identifiers, tracking pixels or third-party analytics are used.</li>
+          <li>No Google user data is used to train machine-learning models.</li>
+          <li>No data is transferred to another service, including the models that draft video scripts.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Retention and deletion</h2>
+        <p>
+          Tokens are kept only while the integration is in use and are deleted from disk when access
+          is revoked. You can revoke Hermes's access at any time at
+          <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>;
+          Hermes stops working immediately afterwards. To request deletion of any stored data, use the
+          contact address below.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy:
+          <a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a>.
+        </p>
+        <p class="back"><a href="/">← Back to dawnofgenx.github.io</a></p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --bg-elev: #ffffff;
+    --line: #e5e5ea;
+    --line-strong: #d2d2d7;
+    --ink: #1d1d1f;
+    --muted: #55555c;
+    --accent: #0d6f64;
+    --accent-ink: #0b5f55;
+    --accent-wash: #e8f6f2;
+    --accent-line: #b6e2d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0d;
+      --bg-elev: #17171a;
+      --line: #2a2a2f;
+      --line-strong: #3a3a41;
+      --ink: #f2f2f4;
+      --muted: #a1a1aa;
+      --accent: #3ddc97;
+      --accent-ink: #6ee7b7;
+      --accent-wash: #0e2a22;
+      --accent-line: #1d4c3c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 68ch; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.02em; margin: 0.2rem 0 0.8rem; }
+  h2 { font-size: 1.15rem; letter-spacing: -0.01em; margin: 0 0 0.6rem; }
+  .lede { font-size: 1.05rem; color: var(--muted); margin: 0 0 0.8rem; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-ink); background: var(--accent-wash);
+    border: 1px solid var(--accent-line); border-radius: 999px;
+    padding: 0.18rem 0.6rem; margin: 0 0 1rem;
+  }
+  .dot { width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--accent); flex: none; }
+  .section { padding: 1.9rem 0 0; margin-top: 1.9rem; border-top: 1px solid var(--line); }
+  ul { padding-left: 1.15rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.3rem 0; }
+  code {
+    font-size: 0.88em; background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere;
+  }
+  a { color: var(--accent-ink); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .back { margin-top: 1.6rem; font-size: 0.9rem; }
+</style>
