@@ -134,33 +134,34 @@ export const tools: Project[] = [
     kind: "repo",
     url: "https://github.com/DawnofGenX/uartscope",
     impact:
-      "Wireshark for microcontrollers: real-time UART/I2C/SPI/CAN/Modbus telemetry, protocol decoders, alerts, session recording, MQTT bridge (FastAPI + NiceGUI).",
+      "Wireshark for microcontrollers: six bidirectional UART/I2C/SPI/CAN/Modbus decoders, CAN from DBC files, alerts, record/replay with golden-baseline diffing, MQTT bridge (~19.2K LoC, 277 tests).",
   },
   {
     name: "vishwas",
     kind: "repo",
     url: "https://github.com/DawnofGenX/vishwas",
     impact:
-      "Verification/safety platform (deepfake detection, malware analysis, govt-doc checks), zero-cloud CPU-only; ~27 merged self-PRs of measurement/hygiene fixes.",
+      "Zero-cloud CPU-only verification platform — URLs, APKs/malware, document OCR and deepfake checks with deterministic routing and abstention (~47.7K LoC, 668 tests).",
   },
   {
     name: "quant-regress",
     kind: "repo",
     url: "https://github.com/DawnofGenX/quant-regress",
     impact:
-      "Fails CI when quantization costs task accuracy — regression testing for quantized models on CPU (PR #1: fp16/bf16 precision backends).",
+      "CI gate that fails a build when quantized-model task accuracy regresses — on Qwen2.5-0.5B-Instruct, int8 arithmetic fell 33.3% → 3.3% while the model still returned valid answers (PyPI 1.3.0).",
   },
   {
     name: "citesure",
     kind: "repo",
     url: "https://github.com/DawnofGenX/citesure",
     impact:
-      "Local citation verifier (MCP server + CLI): checks sources actually say what LLMs claim; no cloud, no API keys.",
+      "Local citation verifier (MCP server + CLI): checks whether sources actually support LLM claims and abstains when it can't; PyPI 0.2.3, Official MCP Registry, Glama.",
   },
 ];
 
-/** Headline counts, re-verified live 2026-12-18 (search author:DawnofGenX is:pr is:merged → 62; upstream 18). */
+/** Headline counts, re-verified live 2026-12-18 (search author:DawnofGenX is:pr is:merged → 64 total, 20 upstream incl. 2 directory listings; 18 upstream bug-fix PRs; 37 open upstream PRs). */
 export const stats = {
   externalMergedPrs: 18,
-  totalMergedPrs: 62,
+  totalMergedPrs: 64,
+  openPrs: 37,
 };

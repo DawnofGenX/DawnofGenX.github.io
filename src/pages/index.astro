@@ -11,7 +11,7 @@ import { mergedPrs, tools, stats } from "../data/projects";
     <title>Priyansh Kansara — agent and evaluation engineer, CPU-only eval tooling in Python</title>
     <meta
       name="description"
-      content="Priyansh Kansara — agent and evaluation engineer building CPU-only verification and eval tooling in Python, with 18 merged upstream OSS PRs. Open to part-time remote work and Summer 2027 internships."
+      content="Priyansh Kansara — agent and evaluation engineer building CPU-only verification and eval tooling in Python, with 18 merged upstream bug-fix PRs and 64 merged PRs total. Open to part-time remote work and Summer 2027 internships."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
@@ -27,12 +27,15 @@ import { mergedPrs, tools, stats } from "../data/projects";
           proof-first engineering measured by merged OSS fixes and shipped tooling, not slideware.
         </p>
         <ul class="facts">
-          <li><b>{stats.externalMergedPrs}</b> merged upstream OSS PRs</li>
+          <li><b>{stats.externalMergedPrs}</b> merged upstream bug-fix PRs</li>
           <li><b>{stats.totalMergedPrs}</b> merged PRs total</li>
+          <li><b>{stats.openPrs}</b> open upstream PRs</li>
           <li>filelock · pipx · pytest-cov · bokeh</li>
         </ul>
         <p class="proof">
           Selected work:
+          <a href="https://github.com/DawnofGenX/citesure">citesure</a> (Official MCP Registry + Glama),
+          <a href="https://github.com/DawnofGenX/quant-regress">quant-regress</a>,
           <a href="https://github.com/DawnofGenX/newstack">newstack</a>,
           <a href="https://github.com/DawnofGenX/uartscope">uartscope</a>,
           <a href="https://github.com/DawnofGenX/vishwas">vishwas</a> —
@@ -51,7 +54,7 @@ import { mergedPrs, tools, stats } from "../data/projects";
       <section class="section" aria-labelledby="work-h">
         <h2 id="work-h">Selected work with proof</h2>
         <p class="section-lede">
-          {stats.externalMergedPrs} merged upstream fixes in Python's most-used libraries —
+          {stats.externalMergedPrs} merged upstream bug-fix PRs in libraries including bokeh, filelock, pipx, pytest-cov, fd and atuin —
           every one re-verified against the live GitHub API (<code>merged=true</code> + merge commit), not claimed.
         </p>
         <ul class="work-list">
@@ -95,6 +98,9 @@ import { mergedPrs, tools, stats } from "../data/projects";
       <section class="section contact" aria-labelledby="contact-h">
         <h2 id="contact-h">Contact</h2>
         <ul class="contact-links">
+          <li><a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/priyansh-kansara-a35826368/">LinkedIn</a></li>
+          <li><a href="/priyansh-kansara-resume.pdf">Resume (one page, PDF)</a></li>
           <li><a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a></li>
           <li><a href="https://github.com/DawnofGenX?tab=repositories">all repositories</a></li>
         </ul>
