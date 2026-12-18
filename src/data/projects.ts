@@ -76,6 +76,48 @@ export const mergedPrs: Project[] = [
     url: "https://github.com/bokeh/bokeh/pull/15587",
     impact: "Removes the deprecated bokeh-jinja Sphinx directive.",
   },
+  {
+    name: "atuinsh/atuin#4879",
+    kind: "PR",
+    url: "https://github.com/atuinsh/atuin/pull/4879",
+    impact: "pty-proxy is skipped when fish is invoked with -c, -C, or a script.",
+  },
+  {
+    name: "sharkdp/fd#2224",
+    kind: "PR",
+    url: "https://github.com/sharkdp/fd/pull/2224",
+    impact: "`--threads` is validated so a channel-capacity overflow panic is impossible.",
+  },
+  {
+    name: "dprint/dprint#1466",
+    kind: "PR",
+    url: "https://github.com/dprint/dprint/pull/1466",
+    impact: "Adds the DPRINT_AUTO_INSTALL environment variable.",
+  },
+  {
+    name: "bokeh/bokeh#15857",
+    kind: "PR",
+    url: "https://github.com/bokeh/bokeh/pull/15857",
+    impact: "Validates bounds of multi-index patch sub-indices.",
+  },
+  {
+    name: "pyparsing/pyparsing#684",
+    kind: "PR",
+    url: "https://github.com/pyparsing/pyparsing/pull/684",
+    impact: "Fixes QuotedString octal, \\x and \\u escape translation.",
+  },
+  {
+    name: "VonHoltenCodes/SlowBooks-Pro-2026#1233",
+    kind: "PR",
+    url: "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/pull/1233",
+    impact: "Release retainage bills are dated the release day, not the PO's date.",
+  },
+  {
+    name: "VonHoltenCodes/SlowBooks-Pro-2026#1232",
+    kind: "PR",
+    url: "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/pull/1232",
+    impact: "A final pay application releases its retainage in one document.",
+  },
 ];
 
 /** Shipped projects — evidence.md §C top picks. */
@@ -117,8 +159,8 @@ export const tools: Project[] = [
   },
 ];
 
-/** Headline counts, re-verified live 2026-11-21 (search author:DawnofGenX is:pr is:merged → 55). */
+/** Headline counts, re-verified live 2026-12-18 (search author:DawnofGenX is:pr is:merged → 62; upstream 18). */
 export const stats = {
-  externalMergedPrs: 11,
-  totalMergedPrs: 55,
+  externalMergedPrs: 18,
+  totalMergedPrs: 62,
 };
