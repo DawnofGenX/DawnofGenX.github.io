@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Quantum Key-Hierarchy Audit — $2,500 fixed, 5 days</title>
+<style>
+  :root { --ink:#121417; --mut:#5b6472; --line:#e3e6eb; --bg:#fbfcfd; --accent:#0b5fff; --warn:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 760px; margin:0 auto; padding: 48px 24px 72px; }
+  .kicker { text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--mut); margin:0 0 10px; }
+  h1 { font-size:34px; line-height:1.15; margin:0 0 14px; letter-spacing:-.02em; }
+  .lede { font-size:18px; color:#2c323b; margin:0 0 28px; }
+  .facts { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 34px; padding:0; list-style:none; }
+  .facts li { border:1px solid var(--line); background:#fff; border-radius:8px; padding:10px 14px; font-weight:600; font-size:14px; }
+  .facts li span { display:block; font-weight:400; font-size:12px; color:var(--mut); margin-top:2px; }
+  h2 { font-size:19px; margin:36px 0 10px; letter-spacing:-.01em; }
+  p { margin:0 0 12px; }
+  ul, ol { margin:0 0 14px; padding-left:20px; }
+  li { margin:0 0 6px; }
+  .box { border:1px solid var(--line); background:#fff; border-radius:10px; padding:18px 20px; margin:16px 0; }
+  .box.no { border-left:4px solid var(--warn); }
+  .small { color:var(--mut); font-size:14px; }
+  a { color:var(--accent); }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--mut); font-size:14px; }
+  code { font-size:13px; background:#eef1f5; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">DawnofGenX · post-quantum readiness</p>
+  <h1>Post-Quantum Key-Hierarchy Audit</h1>
+  <p class="lede">A fixed-price, read-only audit that tells you which keys and certificates a quantum computer will break, which are already fine, and what to migrate first.</p>
+
+  <ul class="facts">
+    <li>$2,500 fixed<span>50% to book · 50% on delivery</span></li>
+    <li>5 business days<span>from signed scope + access</span></li>
+    <li>Read-only<span>no production access · no pentest</span></li>
+    <li>Phase 2 from $12,500<span>migration sprint, separate SOW</span></li>
+  </ul>
+
+  <h2>Why now</h2>
+  <p>NIST IR 8547 deprecates RSA/ECC for US federal use by <strong>2030</strong> and disallows it by <strong>2035</strong>; federal/defense contract flow-downs (CNSA 2.0) already bite; SOC 2 and ISO auditors now ask for a crypto inventory; and boards ask “are we quantum-ready”. The first thing you need is not a migration — it is a truthful inventory.</p>
+
+  <h2>What you get</h2>
+  <ol>
+    <li><strong>Crypto inventory</strong> — every RSA/ECC/DH/Ed25519/X25519 key, certificate, code-signing key, SSH key, wrapping key (KEK), webhook secret and JWT in scope, read from code/config/env plus a passive TLS probe of your listed domains.</li>
+    <li><strong>Key-hierarchy map</strong> — who wraps what, so a migration never breaks decryption.</li>
+    <li><strong>Classification table</strong> — quantum-vulnerable / symmetric-and-fine (Grover-ok) / PQC-ready / provider-managed.</li>
+    <li><strong>Phased migration roadmap</strong> — toolchain → transport (hybrid <code>X25519MLKEM768</code>) → signatures (ML-DSA-65) → data-key wrapping (ML-KEM-768), with effort and provider dependencies.</li>
+    <li><strong>60-minute readout</strong> + 30 days of follow-up Q&amp;A.</li>
+  </ol>
+
+  <h2>Sample — I ran this on my own SaaS first</h2>
+  <div class="box">
+    <p style="margin-bottom:6px"><strong>14 findings · 0 PQC-ready · 2 owned Ed25519 SSH keys vulnerable.</strong></p>
+    <p style="margin-bottom:0" class="small">The headline finding was not quantum at all: WhatsApp access tokens stored in plaintext (<code>token_key_id: "plaintext-v0"</code>). That is the point — if the crypto hygiene isn’t fixed first, a “migration” means nothing.</p>
+  </div>
+
+  <h2>What I do not touch (hard boundaries, in the SOW)</h2>
+  <div class="box no">
+    <ul>
+      <li><strong>No private keys.</strong> Read-only. No production changes, no key export, no custody.</li>
+      <li><strong>No pentest, no exploit testing, no vulnerability scanning.</strong> Nothing is scanned that is not listed in the signed scope.</li>
+      <li><strong>No compliance certification or legal advice</strong> — the report is technical evidence your auditors and counsel can use.</li>
+      <li><strong>No “quantum-safe” theatre</strong> — AES-256, HMAC-SHA256 and HS256 are Grover-resistant and are not re-encrypted “for quantum”.</li>
+    </ul>
+  </div>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>20-minute scoping call → scope list + NDA + SOW signed.</li>
+    <li>You run the inventory scanner <strong>locally</strong> (or share read-only exports); key material never leaves your control.</li>
+    <li>Draft report in 5 business days.</li>
+    <li>60-minute readout, final report, optional phase-2 migration SOW.</li>
+  </ol>
+
+  <h2>Qualify for this offer</h2>
+  <p>You have (1) at least one production service storing customer data, (2) someone who owns security/compliance and can sign the SOW, (3) a known location for your certificates and key material, (4) two calls — scope and readout. <span class="small">If you are pre-product or do not know where your keys live, this is the wrong engagement.</span></p>
+
+  <footer>
+    Priyansh Kansara · DawnofGenX · <a href="mailto:nks.siteguard@gmail.com">nks.siteguard@gmail.com</a> · <a href="https://dawnofgenx.github.io">dawnofgenx.github.io</a> · <a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a>
+  </footer>
+</div>
+</body>
+</html>
