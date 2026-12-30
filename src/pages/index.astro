@@ -1,5 +1,5 @@
 ---
-import { activePrs, mergedPrs, tools } from "../data/projects";
+import { activePrs, mergedPrs, otherTools, suiteTools } from "../data/projects";
 ---
 
 <html lang="en">
@@ -14,47 +14,115 @@ import { activePrs, mergedPrs, tools } from "../data/projects";
       content="Priyansh Kansara — AI evaluation, inference reliability & physical-AI precision engineer. Creator of quant-regress (PyPI 2.1.0), mcp-chaos (PyPI 0.1.0), quant-regress-ort (C++20), and libero-vla-quant-suite."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/newsreader-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
     <main class="page" id="main">
       <!-- ============ Hero ============ -->
       <header class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>AI Eval&nbsp;·&nbsp;Inference&nbsp;·&nbsp;Physical AI</p>
         <h1>Priyansh&nbsp;Kansara</h1>
+        <p class="role">AI evaluation, inference reliability &amp; physical-AI precision</p>
         <p class="lede">
           Building <strong>paired statistical CI gates, agent fault injection, C++20 ONNX Runtime backends, and quantized-VLA precision suites</strong> —
           measured failure modes and upstream OSS fixes, not benchmarks on vibes.
         </p>
-        <ul class="facts">
-          <li><b>quant-regress</b> PyPI 2.1.0</li>
-          <li><b>mcp-chaos</b> PyPI 0.1.0</li>
-          <li><b>C++20</b> · ONNX Runtime · LIBERO</li>
-          <li><b>16</b> selected merged upstream PRs</li>
-        </ul>
+
+        <dl class="facts" aria-label="Key releases and contributions">
+          <div class="fact">
+            <dt>quant-regress</dt>
+            <dd>PyPI 2.1.0</dd>
+          </div>
+          <div class="fact">
+            <dt>mcp-chaos</dt>
+            <dd>PyPI 0.1.0</dd>
+          </div>
+          <div class="fact">
+            <dt>Runtime &amp; sim</dt>
+            <dd>C++20 · ONNX Runtime · LIBERO</dd>
+          </div>
+          <div class="fact">
+            <dt>Upstream OSS</dt>
+            <dd>16 selected merged PRs</dd>
+          </div>
+        </dl>
+
         <p class="proof">
           2nd-year ENTC, KJ Somaiya College of Engineering · CGPA 9.15/10 · class of 2029 · Mumbai (IST)
         </p>
-        <p class="proof">
-          <strong>Available for part-time remote work now and Summer 2027 internships</strong> —
-          <a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a> ·
-          <a href="/priyansh-kansara-resume.pdf">Resume: AI Eval</a> ·
-          <a href="/priyansh-kansara-resume-physical-ai.pdf">Resume: Physical AI &amp; C++</a>
-        </p>
+        <div class="hero-actions" role="navigation" aria-label="Primary contact and resumes">
+          <span class="availability">Part-time remote now &amp; Summer 2027 internships</span>
+          <ul class="action-links">
+            <li><a class="action-primary" href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a></li>
+            <li><a href="/priyansh-kansara-resume.pdf">Resume: AI Eval</a></li>
+            <li><a href="/priyansh-kansara-resume-physical-ai.pdf">Resume: Physical AI &amp; C++</a></li>
+            <li><a href="https://github.com/DawnofGenX">GitHub</a></li>
+          </ul>
+        </div>
       </header>
 
-      <!-- ============ Flagship suite & tools ============ -->
+      <!-- ============ Flagship benchmark ledger ============ -->
       <section class="section" aria-labelledby="tools-h">
-        <h2 id="tools-h">Precision &amp; Reliability Eval Suite</h2>
-        <p class="section-lede">
-          Four connected repositories sharing one paired-artifact contract into <code>quant-regress v2.1.0</code>, plus local verification and embedded telemetry tooling.
-        </p>
-        <div class="tool-grid">
-          {tools.map((t) => (
-            <article class="tool-card">
-              <h3><a href={t.url}>{t.name}</a></h3>
-              {t.meta && <p class="tool-meta">{t.meta}</p>}
-              <p>{t.impact}</p>
+        <div class="section-head">
+          <h2 id="tools-h">Precision &amp; Reliability Eval Suite</h2>
+          <p class="section-lede">
+            Four connected repositories sharing one paired-artifact contract into <code>quant-regress v2.1.0</code>.
+          </p>
+        </div>
+
+        <ol class="ledger">
+          {suiteTools.map((t) => (
+            <li class="ledger-row">
+              <div class="ledger-id">
+                <h3><a href={t.url}>{t.name}</a></h3>
+                {t.meta && <p class="ledger-meta">{t.meta}</p>}
+                {t.reportUrl && (
+                  <a class="report-link" href={t.reportUrl}>
+                    <span>{t.reportLabel ?? "Benchmark report"}</span>
+                    <svg
+                      class="arrow-icon"
+                      viewBox="0 0 16 16"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4.5 11.5 11.5 4.5" />
+                      <path d="M6 4.5h5.5V10" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+              <p class="ledger-impact">{t.impact}</p>
+            </li>
+          ))}
+        </ol>
+
+        <h3 class="sub-heading">Verification &amp; embedded tooling</h3>
+        <div class="other-grid">
+          {otherTools.map((t) => (
+            <article class="other-item">
+              <h4><a href={t.url}>{t.name}</a></h4>
+              {t.meta && <p class="ledger-meta">{t.meta}</p>}
+              <p class="other-impact">{t.impact}</p>
             </article>
           ))}
         </div>
@@ -62,45 +130,61 @@ import { activePrs, mergedPrs, tools } from "../data/projects";
 
       <!-- ============ Selected upstream open source ============ -->
       <section class="section" aria-labelledby="work-h">
-        <h2 id="work-h">Selected upstream open source</h2>
-        <p class="section-lede">
-          Maintainer-merged behavior and bug-fix PRs across core Python, Rust, and visualization libraries, followed by active evaluation, inference, and robotics PRs.
-        </p>
-        <ul class="work-list">
+        <div class="section-head">
+          <h2 id="work-h">Selected upstream open source</h2>
+          <p class="section-lede">
+            Maintainer-merged behavior and bug-fix PRs across core Python, Rust, and visualization libraries, followed by active evaluation, inference, and robotics PRs.
+          </p>
+        </div>
+
+        <ul class="pr-index">
           {mergedPrs.map((pr) => (
-            <li class="work-item">
-              <a class="work-name" href={pr.url}>{pr.name}</a>
-              <span class="work-impact">{pr.impact}</span>
+            <li class="pr-row">
+              <a class="pr-id" href={pr.url}>{pr.name}</a>
+              <span class="pr-impact">{pr.impact}</span>
             </li>
           ))}
         </ul>
+
         <h3 class="sub-heading">Selected open evaluation, inference &amp; robotics PRs</h3>
-        <ul class="work-list">
+        <ul class="pr-index">
           {activePrs.map((pr) => (
-            <li class="work-item">
-              <a class="work-name" href={pr.url}>{pr.name}</a>
-              <span class="work-impact">{pr.impact}</span>
+            <li class="pr-row">
+              <a class="pr-id" href={pr.url}>{pr.name}</a>
+              <span class="pr-impact">{pr.impact}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <!-- ============ Principles / approach ============ -->
+      <!-- ============ Approach ============ -->
       <section class="section" aria-labelledby="principles-h">
         <h2 id="principles-h">Approach</h2>
-        <ul class="principles">
-          <li><b>Paired statistics over vibes.</b> Every precision comparison pairs identical items/frames with SHA-256 hashes, bootstrap CIs, and exact McNemar tests.</li>
-          <li><b>Measure the real failure mode.</b> Flat accuracy hides one-way abstention collapse, post-commit double-writes, and discrete gripper flips.</li>
-          <li><b>CI as the contract.</b> Zero-GPU core gates exit <code>0/1/2</code>; native C++20/CUDA and Docker/OSMesa backends stay decoupled.</li>
-          <li><b>Upstream first.</b> Fixes land where everyone hits the bug — <code>filelock</code>, <code>pytest-cov</code>, <code>bokeh</code>, <code>bfcl-eval</code>, <code>onnxruntime</code>, and <code>mujoco</code>.</li>
-        </ul>
+        <dl class="principles">
+          <div class="principle-row">
+            <dt>Paired statistics over vibes</dt>
+            <dd>Every precision comparison pairs identical items/frames with SHA-256 hashes, bootstrap CIs, and exact McNemar tests.</dd>
+          </div>
+          <div class="principle-row">
+            <dt>Measure the real failure mode</dt>
+            <dd>Flat accuracy hides one-way abstention collapse, post-commit double-writes, and discrete gripper flips.</dd>
+          </div>
+          <div class="principle-row">
+            <dt>CI as the contract</dt>
+            <dd>Zero-GPU core gates exit <code>0/1/2</code>; native C++20/CUDA and Docker/OSMesa backends stay decoupled.</dd>
+          </div>
+          <div class="principle-row">
+            <dt>Upstream first</dt>
+            <dd>Fixes land where everyone hits the bug — <code>filelock</code>, <code>pytest-cov</code>, <code>bokeh</code>, <code>bfcl-eval</code>, <code>onnxruntime</code>, and <code>mujoco</code>.</dd>
+          </div>
+        </dl>
       </section>
 
       <!-- ============ Contact ============ -->
       <section class="section contact" aria-labelledby="contact-h">
         <h2 id="contact-h">Contact</h2>
         <ul class="contact-links">
-          <li><a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a></li>
+          <li><a class="contact-primary" href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/priyansh-kansara-a35826368/">LinkedIn</a></li>
           <li><a href="/priyansh-kansara-resume.pdf">Resume — AI Eval (PDF)</a></li>
           <li><a href="/priyansh-kansara-resume-physical-ai.pdf">Resume — Physical AI &amp; C++ (PDF)</a></li>
@@ -118,213 +202,568 @@ import { activePrs, mergedPrs, tools } from "../data/projects";
 </html>
 
 <style is:global>
-  /* ============ Frozen token system (.hermes/archive/index.html :root) ============ */
+  /* ============ Self-hosted variable fonts (public/fonts/) ============ */
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/newsreader-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/newsreader-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "IBM Plex Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* ============ Preserved color world & scale ============ */
   :root {
     --bg:          #fbfbfd;
     --bg-elev:     #ffffff;
-    --bg-sunken:   #f5f5f7;
-    --line:        #e5e5ea;
-    --line-strong: #d2d2d7;
+    --bg-sunken:   #f2f2f5;
+    --line:        #e2e2e8;
+    --line-strong: #c8c8d1;
 
-    --ink:         #1d1d1f;   /* 16.3:1 on --bg */
-    --ink-2:       #424245;   /* 9.7:1  */
-    --ink-3:       #6e6e73;   /* 4.9:1  — body-min, AA pass */
-    --ink-4:       #86868b;   /* large text / non-text only */
+    --ink:         #1d1d1f;
+    --ink-2:       #3d3d42;
+    --ink-3:       #5c5c63;
 
-    --accent:      #0d6f64;   /* accent-on-white 6.04:1 */
-    --accent-ink:  #0b5f55;   /* 7.3:1 on --bg */
+    --accent:      #0d6f64;
+    --accent-ink:  #0b5f55;
     --accent-wash: #e8f6f2;
     --accent-line: #b6e2d8;
 
-    --r-sm: 8px; --r-md: 12px; --r-lg: 20px;
-    --sh-1: 0 1px 2px rgba(0,0,0,.05), 0 1px 8px rgba(0,0,0,.04);
-    --ease: cubic-bezier(.32,.72,0,1);
+    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-sans:    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-base: 1.0625rem;
-    --t-lg: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
-    --t-xl: clamp(1.375rem, 1.2rem + .8vw, 1.875rem);
-    --t-2xl: clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
-    --t-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+    --r-sm: 6px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+
+    --t-xs: 0.8125rem;
+    --t-sm: 0.9375rem;
+    --t-base: 1.03125rem;
+    --t-lg: clamp(1.125rem, 1.04rem + .32vw, 1.3125rem);
+    --t-xl: clamp(1.5rem, 1.28rem + .95vw, 2.05rem);
+    --t-3xl: clamp(2.5rem, 1.85rem + 3vw, 4.15rem);
 
     --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem;
-    --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 5.5rem;
+    --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 6rem;
 
-    --measure: 36rem;
-    --page: 68rem;
+    --measure: 64ch;
+    --page: 64rem;
   }
+
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b0b0d; --bg-elev: #17171a; --bg-sunken: #101013;
-      --line: #2a2a2f; --line-strong: #3a3a41;
-      --ink: #f5f5f7; --ink-2: #c9c9ce; --ink-3: #9a9aa0; --ink-4: #7c7c82;
-      --accent: #3ddc97; --accent-ink: #6ee7b7;
-      --accent-wash: #0e2a22; --accent-line: #1d4c3c;
-      --sh-1: 0 1px 2px rgba(0,0,0,.4);
+      --bg:          #0b0b0d;
+      --bg-elev:     #141417;
+      --bg-sunken:   #111114;
+      --line:        #26262c;
+      --line-strong: #3a3a43;
+
+      --ink:         #f5f5f7;
+      --ink-2:       #c9c9d0;
+      --ink-3:       #9a9aa4;
+
+      --accent:      #3ddc97;
+      --accent-ink:  #6ee7b7;
+      --accent-wash: #0e2a22;
+      --accent-line: #1d4c3c;
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--line-strong) transparent;
+    caret-color: var(--accent);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-      animation-duration: .01ms !important; transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
       scroll-behavior: auto !important;
     }
   }
-  body {
-    background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
-                 "Inter", system-ui, sans-serif;
-    font-size: var(--t-base); line-height: 1.55; letter-spacing: -.011em;
-    -webkit-font-smoothing: antialiased;
-    padding: 0 var(--s-4);
+
+  ::selection {
+    background: var(--accent-wash);
+    color: var(--ink);
   }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--t-base);
+    line-height: 1.6;
+    letter-spacing: -.008em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding: 0 clamp(var(--s-4), 4vw, var(--s-6));
+  }
+
   .page { max-width: var(--page); margin: 0 auto; }
 
-  a { color: var(--accent-ink); text-underline-offset: .18em; }
+  a {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+    transition: color .18s var(--ease), text-decoration-color .18s var(--ease), border-color .18s var(--ease), background-color .18s var(--ease);
+  }
+  a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
   :where(a, button, [tabindex]):focus-visible {
-    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
   }
 
   .skip-link {
-    position: absolute; left: var(--s-4); top: -3rem; z-index: 10;
-    background: var(--bg-elev); border: 1px solid var(--line-strong);
-    border-radius: var(--r-sm); padding: .5rem .9rem;
-    font-size: var(--t-sm); font-weight: 600; text-decoration: none;
+    position: absolute;
+    left: var(--s-4);
+    top: -4rem;
+    z-index: 10;
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    padding: .65rem 1rem;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    text-decoration: none;
     transition: top .15s var(--ease);
   }
   .skip-link:focus-visible { top: var(--s-3); }
 
   code {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: .9em; background: var(--bg-sunken);
-    border: 1px solid var(--line); border-radius: 4px; padding: .05em .35em;
+    font-family: var(--font-mono);
+    font-size: .86em;
+    background: var(--bg-sunken);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: .06em .34em;
+    color: var(--ink);
   }
 
-  /* ---------- hero ---------- */
-  .hero { padding: clamp(var(--s-7), 9vw, var(--s-9)) 0 var(--s-7); }
-  .hero .eyebrow {
-    display: inline-flex; align-items: center; gap: var(--s-2);
-    font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em;
-    text-transform: uppercase; color: var(--accent-ink);
-    background: var(--accent-wash); border: 1px solid var(--accent-line);
-    padding: .3rem .7rem; border-radius: 999px;
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: clamp(var(--s-7), 9vw, var(--s-9)) 0 var(--s-7);
   }
-  .hero .eyebrow .dot {
-    width: .4rem; height: .4rem; border-radius: 50%;
-    background: var(--accent); flex: none;
-  }
+
   .hero h1 {
-    font-size: var(--t-3xl); line-height: 1.05; letter-spacing: -.032em;
-    font-weight: 700; margin: var(--s-4) 0; text-wrap: balance; max-width: 16ch;
+    font-family: var(--font-display);
+    font-size: var(--t-3xl);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+    max-width: 15ch;
   }
+
+  .role {
+    margin-top: var(--s-3);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--accent-ink);
+    letter-spacing: -.005em;
+  }
+
   .hero .lede {
-    font-size: var(--t-lg); color: var(--ink-2);
-    max-width: var(--measure); text-wrap: pretty;
+    margin-top: var(--s-5);
+    font-size: var(--t-lg);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 58ch;
+    text-wrap: pretty;
   }
-  .hero .lede strong { color: var(--ink); font-weight: 600; }
+  .hero .lede strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .facts {
-    list-style: none; display: flex; flex-wrap: wrap;
-    gap: var(--s-2) var(--s-3); margin: var(--s-5) 0 0; padding: 0;
+    margin-top: var(--s-6);
+    padding: var(--s-4) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-5);
   }
-  .facts li {
-    display: flex; align-items: center; gap: var(--s-2);
-    font-size: var(--t-sm); color: var(--ink-3);
-    background: var(--bg-elev); border: 1px solid var(--line);
-    border-radius: 999px; padding: .35rem .8rem;
+  @media (min-width: 48rem) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s-4) var(--s-6);
+    }
   }
-  .facts b { color: var(--ink-2); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .fact dt {
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .fact dd {
+    margin-top: .18rem;
+    font-family: var(--font-mono);
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
   .proof {
-    margin-top: var(--s-5); font-size: var(--t-sm); color: var(--ink-3);
+    margin-top: var(--s-5);
+    font-size: var(--t-sm);
+    color: var(--ink-3);
     max-width: var(--measure);
   }
-  .proof a { font-weight: 600; }
-  @media (min-width: 48rem) {
-    .hero .lede { max-width: 44rem; }
+
+  .hero-actions {
+    margin-top: var(--s-4);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .availability {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .action-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-5);
+  }
+  .action-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .action-primary {
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-line);
+    text-decoration: none;
+  }
+  .action-primary:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
 
-  /* ---------- sections ---------- */
-  .section { padding: var(--s-7) 0; border-top: 1px solid var(--line); }
+  /* ---------- Sections ---------- */
+  .section {
+    padding: clamp(var(--s-7), 6.5vw, var(--s-8)) 0 var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  .section-head {
+    display: grid;
+    gap: var(--s-2);
+    max-width: var(--measure);
+  }
   .section h2 {
-    font-size: var(--t-xl); letter-spacing: -.022em; font-weight: 700;
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.022em;
     text-wrap: balance;
   }
   .section-lede {
-    margin-top: var(--s-3); color: var(--ink-2);
-    max-width: var(--measure); text-wrap: pretty;
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+    text-wrap: pretty;
   }
 
-  .work-list {
-    list-style: none; padding: 0; margin: var(--s-5) 0 0;
-    display: grid; gap: var(--s-2);
+  .sub-heading {
+    margin-top: var(--s-7);
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    font-weight: 500;
+    letter-spacing: -.015em;
+    color: var(--ink);
   }
-  .work-item {
-    display: grid; gap: var(--s-1);
-    background: var(--bg-elev); border: 1px solid var(--line);
-    border-radius: var(--r-md); padding: var(--s-4) var(--s-5);
-    box-shadow: var(--sh-1);
-  }
-  .work-name { font-weight: 650; font-size: var(--t-sm); text-decoration: none; }
-  .work-name:hover { text-decoration: underline; }
-  .work-impact { color: var(--ink-2); font-size: var(--t-sm); }
 
-  .tool-grid {
+  /* ---------- Flagship Benchmark Ledger ---------- */
+  .ledger {
+    list-style: none;
+    padding: 0;
     margin-top: var(--s-5);
-    display: grid; gap: var(--s-4);
+    border-top: 1px solid var(--line-strong);
+  }
+  .ledger-row {
+    display: grid;
     grid-template-columns: 1fr;
+    gap: var(--s-3);
+    padding: var(--s-5) 0;
+    border-bottom: 1px solid var(--line);
   }
   @media (min-width: 48rem) {
-    .tool-grid { grid-template-columns: repeat(2, 1fr); }
+    .ledger-row {
+      grid-template-columns: minmax(15rem, 18.5rem) 1fr;
+      gap: var(--s-6);
+      align-items: baseline;
+    }
   }
-  .tool-card {
-    background: var(--bg-elev); border: 1px solid var(--line);
-    border-radius: var(--r-md); padding: var(--s-5);
-    box-shadow: var(--sh-1);
+  .ledger-id h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.018em;
   }
-  .tool-card h3 { font-size: var(--t-lg); letter-spacing: -.018em; }
-  .tool-card h3 a { text-decoration: none; }
-  .tool-card h3 a:hover { text-decoration: underline; }
-  .tool-meta {
-    margin-top: var(--s-1); font-size: var(--t-xs); font-weight: 600;
-    color: var(--accent-ink); letter-spacing: .01em;
+  .ledger-id h3 a {
+    color: var(--ink);
+    text-decoration: none;
   }
-  .sub-heading {
-    margin-top: var(--s-6); font-size: var(--t-lg); letter-spacing: -.018em;
-    font-weight: 650;
+  .ledger-id h3 a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
-  .tool-card p {
-    margin-top: var(--s-2); color: var(--ink-2);
-    font-size: var(--t-sm); text-wrap: pretty;
+  .ledger-meta {
+    margin-top: .3rem;
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
   }
-
-  .principles {
-    list-style: none; padding: 0; margin: var(--s-5) 0 0;
-    display: grid; gap: var(--s-3); max-width: var(--measure);
+  .report-link {
+    margin-top: .35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .28rem;
+    min-height: 44px;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--ink-3);
+    text-decoration-color: var(--line-strong);
   }
-  .principles li {
-    padding-left: var(--s-4); border-left: 3px solid var(--accent-line);
+  .report-link:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+  }
+  .report-link:hover .arrow-icon {
+    transform: translate(1.5px, -1.5px);
+  }
+  .arrow-icon {
+    transition: transform .18s var(--ease);
+    flex: none;
+  }
+  .ledger-impact {
     color: var(--ink-2);
+    font-size: var(--t-sm);
+    line-height: 1.62;
+    max-width: var(--measure);
+    font-variant-numeric: tabular-nums;
+    text-wrap: pretty;
   }
-  .principles b { color: var(--ink); font-weight: 650; }
 
+  /* ---------- Other tools (3-column hairline row) ---------- */
+  .other-grid {
+    margin-top: var(--s-4);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+    padding-top: var(--s-5);
+  }
+  @media (min-width: 48rem) {
+    .other-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-6);
+    }
+  }
+  .other-item h4 {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    letter-spacing: -.012em;
+  }
+  .other-item h4 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .other-item h4 a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  .other-impact {
+    margin-top: var(--s-2);
+    font-size: var(--t-sm);
+    line-height: 1.58;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    text-wrap: pretty;
+  }
+
+  /* ---------- PR Index (hairline 2-column rows) ---------- */
+  .pr-index {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-4);
+    border-top: 1px solid var(--line-strong);
+  }
+  .pr-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-1);
+    padding: .78rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: background-color .16s var(--ease);
+  }
+  @media (min-width: 48rem) {
+    .pr-row {
+      grid-template-columns: minmax(16.5rem, 20.5rem) 1fr;
+      gap: var(--s-5);
+      align-items: baseline;
+    }
+  }
+  .pr-id {
+    font-family: var(--font-mono);
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .pr-id:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  .pr-impact {
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* ---------- Approach (hairline 2-column rows) ---------- */
+  .principles {
+    margin-top: var(--s-4);
+    border-top: 1px solid var(--line-strong);
+  }
+  .principle-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-1);
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 48rem) {
+    .principle-row {
+      grid-template-columns: minmax(15rem, 18.5rem) 1fr;
+      gap: var(--s-6);
+      align-items: baseline;
+    }
+  }
+  .principle-row dt {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .principle-row dd {
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+    line-height: 1.6;
+    max-width: var(--measure);
+  }
+
+  /* ---------- Contact ---------- */
   .contact-links {
-    list-style: none; padding: 0; margin: var(--s-5) 0 0;
-    display: flex; flex-wrap: wrap; gap: var(--s-3);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
   }
   .contact-links a {
-    display: inline-block; font-weight: 600; font-size: var(--t-sm);
-    background: var(--accent-wash); border: 1px solid var(--accent-line);
-    color: var(--accent-ink); text-decoration: none;
-    border-radius: 999px; padding: .5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--accent-ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    text-decoration: none;
   }
-  .contact-links a:hover { border-color: var(--accent); }
+  .contact-links a:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .contact-links .contact-primary {
+    background: var(--accent-wash);
+    border-color: var(--accent-line);
+  }
+  .contact-links .contact-primary:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
 
+  /* ---------- Footer ---------- */
   .footer {
     border-top: 1px solid var(--line);
     padding: var(--s-6) 0 var(--s-7);
     margin-top: var(--s-6);
   }
-  .footer p { font-size: var(--t-sm); color: var(--ink-3); }
+  .footer p {
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+  }
   .footer a { font-weight: 600; }
 </style>

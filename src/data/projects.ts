@@ -4,15 +4,20 @@ export type Project = {
   url: string;
   impact: string;
   meta?: string;
+  reportUrl?: string;
+  reportLabel?: string;
 };
 
-/** Flagship Precision & Reliability Eval Suite + supporting tools (zero LoC counts). */
-export const tools: Project[] = [
+/** Four connected repositories sharing one paired-artifact contract into quant-regress v2.1.0. */
+export const suiteTools: Project[] = [
   {
     name: "quant-regress",
     kind: "repo",
     meta: "PyPI 2.1.0 · Zero-GPU CI Gate",
     url: "https://github.com/DawnofGenX/quant-regress",
+    reportUrl:
+      "https://github.com/DawnofGenX/quant-regress/blob/main/docs/benchmarks/bfcl-v4-qwen3-4b/README.md",
+    reportLabel: "BFCL v4 report",
     impact:
       "Pure-Python + NumPy paired statistical regression gate (0/1/2 exit codes, GitHub Action, JUnit XML) with BFCL v3/v4 4-bucket adapter and native polarity for mcp-chaos, ORT, and VLA metrics. Measured Qwen3-4B Weight×KV on RTX 5090 Laptop 24 GB: FP8W+FP8KV (8/0, p=0.0078) and W4A16+FP8KV (7/0, p=0.0156) triggered one-way abstention collapse on irrelevance (n=240) with 0.00% syntax breaks.",
   },
@@ -21,6 +26,9 @@ export const tools: Project[] = [
     kind: "repo",
     meta: "PyPI 0.1.0 · Inspect AI Plugin",
     url: "https://github.com/DawnofGenX/mcp-chaos",
+    reportUrl:
+      "https://github.com/DawnofGenX/mcp-chaos/blob/main/docs/benchmarks/qwen3-4b-mcp-chaos/README.md",
+    reportLabel: "Colab T4 report",
     impact:
       "Zero-dependency stdio + HTTP JSON-RPC 2.0 fault-injection proxy, stateful ledger benchmark server, and behavioral failure scorer. Live Qwen3-4B eval (FP16, Colab Tesla T4, n=20): pass rate dropped 95.0% → 65.0% (+30.0 pts, p=0.03125); 5/5 poisoned outputs leaked CANARY_PWN_9F3A (incl. an unauthorized $5,000 transfer), plus a drop_after_exec double-write and 5/5 clean truncation abstention.",
   },
@@ -37,9 +45,16 @@ export const tools: Project[] = [
     kind: "repo",
     meta: "Docker · OSMesa · SmolVLA",
     url: "https://github.com/DawnofGenX/libero-vla-quant-suite",
+    reportUrl:
+      "https://github.com/DawnofGenX/libero-vla-quant-suite/blob/main/docs/report.md",
+    reportLabel: "LIBERO report",
     impact:
       "Observation-aligned LIBERO quantized-VLA action-precision suite gating 7-DoF trajectories via quant-regress. On 10 libero_spatial tasks (n=50 paired frames, RTX 5090 Laptop 24 GB): action_within_eps (ε=0.05) fell 100.0% (BF16, 224.9 ms) → 48.0% (bitsandbytes INT8, 4.0% gripper flips) → 2.0% (NF4); host CPU dynamic INT8 dropped to 6.0% (8.0% gripper flips).",
   },
+];
+
+/** Local verification and embedded telemetry tooling. */
+export const otherTools: Project[] = [
   {
     name: "CiteSure",
     kind: "repo",
@@ -172,24 +187,28 @@ export const activePrs: Project[] = [
     name: "ShishirPatil/gorilla#1425",
     kind: "PR",
     url: "https://github.com/ShishirPatil/gorilla/pull/1425",
-    impact: "Guard bfcl-eval's QwenFCHandler against malformed <tool_call> JSON missing \"arguments\" (4 live reproductions + regression test).",
+    impact:
+      "Guard bfcl-eval's QwenFCHandler against malformed <tool_call> JSON missing \"arguments\" (4 live reproductions + regression test).",
   },
   {
     name: "microsoft/onnxruntime#34683",
     kind: "PR",
     url: "https://github.com/microsoft/onnxruntime/pull/34683",
-    impact: "Fix plugin-EP MetaDef ID collisions on virtual_model.onnx and apply ep.context_node_name_prefix.",
+    impact:
+      "Fix plugin-EP MetaDef ID collisions on virtual_model.onnx and apply ep.context_node_name_prefix.",
   },
   {
     name: "google-deepmind/mujoco#4187",
     kind: "PR",
     url: "https://github.com/google-deepmind/mujoco/pull/4187",
-    impact: "Avoid fusing static child bodies with geoms into an excluded parent body.",
+    impact:
+      "Avoid fusing static child bodies with geoms into an excluded parent body.",
   },
   {
     name: "LMCache/LMCache#7679",
     kind: "PR",
     url: "https://github.com/LMCache/LMCache/pull/7679",
-    impact: "Release SHM retrieve locks on miss and skip empty object groups (alongside #7680–#7692).",
+    impact:
+      "Release SHM retrieve locks on miss and skip empty object groups (alongside #7680–#7692).",
   },
 ];
