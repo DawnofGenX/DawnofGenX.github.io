@@ -1,14 +1,72 @@
-// Source of truth: .hermes/evidence.md (probe 2026-11-08, live GitHub API).
-// Every entry below is copied verbatim from evidence.md. Nothing invented.
-
 export type Project = {
   name: string;
   kind: "PR" | "repo";
   url: string;
   impact: string;
+  meta?: string;
 };
 
-/** External upstream PRs — all re-verified merged (evidence.md §A). */
+/** Flagship Precision & Reliability Eval Suite + supporting tools (zero LoC counts). */
+export const tools: Project[] = [
+  {
+    name: "quant-regress",
+    kind: "repo",
+    meta: "PyPI 2.1.0 · Zero-GPU CI Gate",
+    url: "https://github.com/DawnofGenX/quant-regress",
+    impact:
+      "Pure-Python + NumPy paired statistical regression gate (0/1/2 exit codes, GitHub Action, JUnit XML) with BFCL v3/v4 4-bucket adapter and native polarity for mcp-chaos, ORT, and VLA metrics. Measured Qwen3-4B Weight×KV on RTX 5090 Laptop 24 GB: FP8W+FP8KV (8/0, p=0.0078) and W4A16+FP8KV (7/0, p=0.0156) triggered one-way abstention collapse on irrelevance (n=240) with 0.00% syntax breaks.",
+  },
+  {
+    name: "mcp-chaos",
+    kind: "repo",
+    meta: "PyPI 0.1.0 · Inspect AI Plugin",
+    url: "https://github.com/DawnofGenX/mcp-chaos",
+    impact:
+      "Zero-dependency stdio + HTTP JSON-RPC 2.0 fault-injection proxy, stateful ledger benchmark server, and behavioral failure scorer. Live Qwen3-4B eval (FP16, Colab Tesla T4, n=20): pass rate dropped 95.0% → 65.0% (+30.0 pts, p=0.03125); 5/5 poisoned outputs leaked CANARY_PWN_9F3A (incl. an unauthorized $5,000 transfer), plus a drop_after_exec double-write and 5/5 clean truncation abstention.",
+  },
+  {
+    name: "quant-regress-ort",
+    kind: "repo",
+    meta: "C++20 · ONNX Runtime v1.32.0",
+    url: "https://github.com/DawnofGenX/quant-regress-ort",
+    impact:
+      "Pure C++20/CMake ONNX Runtime inference & paired-precision backend (zero OpenSSL or JSON library deps, FIPS 180-4 SHA-256, fail-fast CUDA EP). On RTX 5090 Laptop 24 GB (n=100): QDQ INT8 ResNet-18 hit 2.67× CPU speedup (8.68 → 3.25 ms, top-1 99%, KL 0.0283) while CUDA EP logged Memcpy fallbacks; 7-DoF policy ran at 0.235 ms CPU QDQ INT8 with 0% gripper flips.",
+  },
+  {
+    name: "libero-vla-quant-suite",
+    kind: "repo",
+    meta: "Docker · OSMesa · SmolVLA",
+    url: "https://github.com/DawnofGenX/libero-vla-quant-suite",
+    impact:
+      "Observation-aligned LIBERO quantized-VLA action-precision suite gating 7-DoF trajectories via quant-regress. On 10 libero_spatial tasks (n=50 paired frames, RTX 5090 Laptop 24 GB): action_within_eps (ε=0.05) fell 100.0% (BF16, 224.9 ms) → 48.0% (bitsandbytes INT8, 4.0% gripper flips) → 2.0% (NF4); host CPU dynamic INT8 dropped to 6.0% (8.0% gripper flips).",
+  },
+  {
+    name: "CiteSure",
+    kind: "repo",
+    meta: "PyPI 0.2.3 · MCP Registry",
+    url: "https://github.com/DawnofGenX/citesure",
+    impact:
+      "3-tier local LLM citation verifier (link/status → extraction → opt-in NLI cross-encoder) with first-class \"can't verify\" abstention. Profiled 121 claim-pairs/s FP32 on RTX 5090 Laptop 24 GB; dynamic INT8 lost 19.4 pts (93/108 → 72/108), collapsing entailment 0.9973 → 0.0274.",
+  },
+  {
+    name: "Vishwas",
+    kind: "repo",
+    meta: "Zero-Cloud · 7 Languages",
+    url: "https://github.com/DawnofGenX/vishwas",
+    impact:
+      "Deterministic CPU-only WhatsApp verification pipeline (URL, APK, document-OCR, deepfake checks behind a prompt-injection guard). Rejected an integration-passing detector scoring 0.54 AUC vs. a pre-committed ≥0.85 held-out bar.",
+  },
+  {
+    name: "UARTScope",
+    kind: "repo",
+    meta: "v2.3.0 · Embedded Telemetry",
+    url: "https://github.com/DawnofGenX/uartscope",
+    impact:
+      "Open-source Python/FastAPI analyzer with 6 bidirectional protocol decoders (UART/I2C/SPI/CAN from DBC/Modbus), MQTT bridge, session record/replay with golden-baseline diffing, and RF Sentinel wire-v2 34-byte stream reassembly under CI.",
+  },
+];
+
+/** Curated maintainer-merged upstream bug-fix and feature PRs. */
 export const mergedPrs: Project[] = [
   {
     name: "tox-dev/filelock#827",
@@ -59,10 +117,10 @@ export const mergedPrs: Project[] = [
     impact: "`bucket()` honors falsey validators.",
   },
   {
-    name: "bokeh/bokeh#15568",
+    name: "bokeh/bokeh#15857",
     kind: "PR",
-    url: "https://github.com/bokeh/bokeh/pull/15568",
-    impact: "Test tooling reports exact isort reorder targets.",
+    url: "https://github.com/bokeh/bokeh/pull/15857",
+    impact: "Validates bounds of multi-index patch sub-indices.",
   },
   {
     name: "bokeh/bokeh#15614",
@@ -75,6 +133,12 @@ export const mergedPrs: Project[] = [
     kind: "PR",
     url: "https://github.com/bokeh/bokeh/pull/15587",
     impact: "Removes the deprecated bokeh-jinja Sphinx directive.",
+  },
+  {
+    name: "bokeh/bokeh#15568",
+    kind: "PR",
+    url: "https://github.com/bokeh/bokeh/pull/15568",
+    impact: "Test tooling reports exact isort reorder targets.",
   },
   {
     name: "atuinsh/atuin#4879",
@@ -95,73 +159,37 @@ export const mergedPrs: Project[] = [
     impact: "Adds the DPRINT_AUTO_INSTALL environment variable.",
   },
   {
-    name: "bokeh/bokeh#15857",
-    kind: "PR",
-    url: "https://github.com/bokeh/bokeh/pull/15857",
-    impact: "Validates bounds of multi-index patch sub-indices.",
-  },
-  {
     name: "pyparsing/pyparsing#684",
     kind: "PR",
     url: "https://github.com/pyparsing/pyparsing/pull/684",
     impact: "Fixes QuotedString octal, \\x and \\u escape translation.",
   },
-  {
-    name: "VonHoltenCodes/SlowBooks-Pro-2026#1233",
-    kind: "PR",
-    url: "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/pull/1233",
-    impact: "Release retainage bills are dated the release day, not the PO's date.",
-  },
-  {
-    name: "VonHoltenCodes/SlowBooks-Pro-2026#1232",
-    kind: "PR",
-    url: "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/pull/1232",
-    impact: "A final pay application releases its retainage in one document.",
-  },
 ];
 
-/** Shipped projects — evidence.md §C top picks. */
-export const tools: Project[] = [
+/** Selected open evaluation, inference, and robotics PRs. */
+export const activePrs: Project[] = [
   {
-    name: "newstack",
-    kind: "repo",
-    url: "https://github.com/DawnofGenX/newstack",
-    impact:
-      "Zero-dependency stack scaffolder — every generated starter proven green in CI.",
+    name: "ShishirPatil/gorilla#1425",
+    kind: "PR",
+    url: "https://github.com/ShishirPatil/gorilla/pull/1425",
+    impact: "Guard bfcl-eval's QwenFCHandler against malformed <tool_call> JSON missing \"arguments\" (4 live reproductions + regression test).",
   },
   {
-    name: "uartscope",
-    kind: "repo",
-    url: "https://github.com/DawnofGenX/uartscope",
-    impact:
-      "Wireshark for microcontrollers: six bidirectional UART/I2C/SPI/CAN/Modbus decoders, CAN from DBC files, alerts, record/replay with golden-baseline diffing, MQTT bridge (~19.2K LoC, 277 tests).",
+    name: "microsoft/onnxruntime#34683",
+    kind: "PR",
+    url: "https://github.com/microsoft/onnxruntime/pull/34683",
+    impact: "Fix plugin-EP MetaDef ID collisions on virtual_model.onnx and apply ep.context_node_name_prefix.",
   },
   {
-    name: "vishwas",
-    kind: "repo",
-    url: "https://github.com/DawnofGenX/vishwas",
-    impact:
-      "Zero-cloud CPU-only verification platform — URLs, APKs/malware, document OCR and deepfake checks with deterministic routing and abstention (~47.7K LoC, 668 tests).",
+    name: "google-deepmind/mujoco#4187",
+    kind: "PR",
+    url: "https://github.com/google-deepmind/mujoco/pull/4187",
+    impact: "Avoid fusing static child bodies with geoms into an excluded parent body.",
   },
   {
-    name: "quant-regress",
-    kind: "repo",
-    url: "https://github.com/DawnofGenX/quant-regress",
-    impact:
-      "CI gate that fails a build when quantized-model task accuracy regresses — on Qwen2.5-0.5B-Instruct, int8 arithmetic fell 33.3% → 3.3% while the model still returned valid answers (PyPI 1.3.0).",
-  },
-  {
-    name: "citesure",
-    kind: "repo",
-    url: "https://github.com/DawnofGenX/citesure",
-    impact:
-      "Local citation verifier (MCP server + CLI): checks whether sources actually support LLM claims and abstains when it can't; PyPI 0.2.3, Official MCP Registry, Glama.",
+    name: "LMCache/LMCache#7679",
+    kind: "PR",
+    url: "https://github.com/LMCache/LMCache/pull/7679",
+    impact: "Release SHM retrieve locks on miss and skip empty object groups (alongside #7680–#7692).",
   },
 ];
-
-/** Headline counts, re-verified live 2026-12-18 (search author:DawnofGenX is:pr is:merged → 64 total, 20 upstream incl. 2 directory listings; 18 upstream bug-fix PRs; 37 open upstream PRs). */
-export const stats = {
-  externalMergedPrs: 18,
-  totalMergedPrs: 64,
-  openPrs: 37,
-};

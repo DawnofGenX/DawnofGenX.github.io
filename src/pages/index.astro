@@ -1,5 +1,5 @@
 ---
-import { mergedPrs, tools, stats } from "../data/projects";
+import { activePrs, mergedPrs, tools } from "../data/projects";
 ---
 
 <html lang="en">
@@ -8,54 +8,63 @@ import { mergedPrs, tools, stats } from "../data/projects";
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
-    <title>Priyansh Kansara — agent and evaluation engineer, CPU-only eval tooling in Python</title>
+    <title>Priyansh Kansara — AI evaluation, inference reliability &amp; physical-AI precision</title>
     <meta
       name="description"
-      content="Priyansh Kansara — agent and evaluation engineer building CPU-only verification and eval tooling in Python, with 18 merged upstream bug-fix PRs and 64 merged PRs total. Open to part-time remote work and Summer 2027 internships."
+      content="Priyansh Kansara — AI evaluation, inference reliability & physical-AI precision engineer. Creator of quant-regress (PyPI 2.1.0), mcp-chaos (PyPI 0.1.0), quant-regress-ort (C++20), and libero-vla-quant-suite."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <main class="page" id="main">
-      <!-- ============ Hero (structure/tokens from /tmp/hero-probe, AA-verified) ============ -->
+      <!-- ============ Hero ============ -->
       <header class="hero">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Agents&nbsp;·&nbsp;Evaluation&nbsp;·&nbsp;CPU-only</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>AI Eval&nbsp;·&nbsp;Inference&nbsp;·&nbsp;Physical AI</p>
         <h1>Priyansh&nbsp;Kansara</h1>
         <p class="lede">
-          Agent and evaluation engineer building <strong>CPU-only verification &amp; eval tooling in Python</strong> —
-          proof-first engineering measured by merged OSS fixes and shipped tooling, not slideware.
+          Building <strong>paired statistical CI gates, agent fault injection, C++20 ONNX Runtime backends, and quantized-VLA precision suites</strong> —
+          measured failure modes and upstream OSS fixes, not benchmarks on vibes.
         </p>
         <ul class="facts">
-          <li><b>{stats.externalMergedPrs}</b> merged upstream bug-fix PRs</li>
-          <li><b>{stats.totalMergedPrs}</b> merged PRs total</li>
-          <li><b>{stats.openPrs}</b> open upstream PRs</li>
-          <li>filelock · pipx · pytest-cov · bokeh</li>
+          <li><b>quant-regress</b> PyPI 2.1.0</li>
+          <li><b>mcp-chaos</b> PyPI 0.1.0</li>
+          <li><b>C++20</b> · ONNX Runtime · LIBERO</li>
+          <li><b>16</b> selected merged upstream PRs</li>
         </ul>
         <p class="proof">
-          Selected work:
-          <a href="https://github.com/DawnofGenX/citesure">citesure</a> (Official MCP Registry + Glama),
-          <a href="https://github.com/DawnofGenX/quant-regress">quant-regress</a>,
-          <a href="https://github.com/DawnofGenX/newstack">newstack</a>,
-          <a href="https://github.com/DawnofGenX/uartscope">uartscope</a>,
-          <a href="https://github.com/DawnofGenX/vishwas">vishwas</a> —
-          <a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a>
+          2nd-year ENTC, KJ Somaiya College of Engineering · CGPA 9.15/10 · class of 2029 · Mumbai (IST)
         </p>
-        <ul class="facts">
-          <li>2nd-year ENTC, KJ Somaiya College of Engineering · CGPA 9.15/10 · class of 2029</li>
-        </ul>
         <p class="proof">
-          <strong>Available for part-time remote work now and a Summer 2027 internship</strong> (ML systems, edge AI, or physical AI) —
-          <a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a>
+          <strong>Available for part-time remote work now and Summer 2027 internships</strong> —
+          <a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a> ·
+          <a href="/priyansh-kansara-resume.pdf">Resume: AI Eval</a> ·
+          <a href="/priyansh-kansara-resume-physical-ai.pdf">Resume: Physical AI &amp; C++</a>
         </p>
       </header>
 
-      <!-- ============ Selected work with proof ============ -->
-      <section class="section" aria-labelledby="work-h">
-        <h2 id="work-h">Selected work with proof</h2>
+      <!-- ============ Flagship suite & tools ============ -->
+      <section class="section" aria-labelledby="tools-h">
+        <h2 id="tools-h">Precision &amp; Reliability Eval Suite</h2>
         <p class="section-lede">
-          {stats.externalMergedPrs} merged upstream bug-fix PRs in libraries including bokeh, filelock, pipx, pytest-cov, fd and atuin —
-          every one re-verified against the live GitHub API (<code>merged=true</code> + merge commit), not claimed.
+          Four connected repositories sharing one paired-artifact contract into <code>quant-regress v2.1.0</code>, plus local verification and embedded telemetry tooling.
+        </p>
+        <div class="tool-grid">
+          {tools.map((t) => (
+            <article class="tool-card">
+              <h3><a href={t.url}>{t.name}</a></h3>
+              {t.meta && <p class="tool-meta">{t.meta}</p>}
+              <p>{t.impact}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ============ Selected upstream open source ============ -->
+      <section class="section" aria-labelledby="work-h">
+        <h2 id="work-h">Selected upstream open source</h2>
+        <p class="section-lede">
+          Maintainer-merged behavior and bug-fix PRs across core Python, Rust, and visualization libraries, followed by active evaluation, inference, and robotics PRs.
         </p>
         <ul class="work-list">
           {mergedPrs.map((pr) => (
@@ -65,32 +74,25 @@ import { mergedPrs, tools, stats } from "../data/projects";
             </li>
           ))}
         </ul>
-      </section>
-
-      <!-- ============ Tools built ============ -->
-      <section class="section" aria-labelledby="tools-h">
-        <h2 id="tools-h">Tools built</h2>
-        <p class="section-lede">
-          Verification and evaluation projects, shipped and actively maintained.
-        </p>
-        <div class="tool-grid">
-          {tools.map((t) => (
-            <article class="tool-card">
-              <h3><a href={t.url}>{t.name}</a></h3>
-              <p>{t.impact}</p>
-            </article>
+        <h3 class="sub-heading">Selected open evaluation, inference &amp; robotics PRs</h3>
+        <ul class="work-list">
+          {activePrs.map((pr) => (
+            <li class="work-item">
+              <a class="work-name" href={pr.url}>{pr.name}</a>
+              <span class="work-impact">{pr.impact}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <!-- ============ Principles / approach ============ -->
       <section class="section" aria-labelledby="principles-h">
         <h2 id="principles-h">Approach</h2>
         <ul class="principles">
-          <li><b>Proof over claims.</b> Every number on this page traces to a live GitHub API probe; each PR carries a merge commit.</li>
-          <li><b>CPU-only by design.</b> Tooling that runs anywhere — no GPU, no cloud dependency, no API keys.</li>
-          <li><b>CI as the measure.</b> Generated starters are proven green in CI; quantization that costs accuracy fails the build.</li>
-          <li><b>Upstream first.</b> Fixes land in the libraries everyone uses — filelock, pipx, pytest-cov, bokeh — not just local forks.</li>
+          <li><b>Paired statistics over vibes.</b> Every precision comparison pairs identical items/frames with SHA-256 hashes, bootstrap CIs, and exact McNemar tests.</li>
+          <li><b>Measure the real failure mode.</b> Flat accuracy hides one-way abstention collapse, post-commit double-writes, and discrete gripper flips.</li>
+          <li><b>CI as the contract.</b> Zero-GPU core gates exit <code>0/1/2</code>; native C++20/CUDA and Docker/OSMesa backends stay decoupled.</li>
+          <li><b>Upstream first.</b> Fixes land where everyone hits the bug — <code>filelock</code>, <code>pytest-cov</code>, <code>bokeh</code>, <code>bfcl-eval</code>, <code>onnxruntime</code>, and <code>mujoco</code>.</li>
         </ul>
       </section>
 
@@ -100,16 +102,16 @@ import { mergedPrs, tools, stats } from "../data/projects";
         <ul class="contact-links">
           <li><a href="mailto:pkansara0412@gmail.com">pkansara0412@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/priyansh-kansara-a35826368/">LinkedIn</a></li>
-          <li><a href="/priyansh-kansara-resume.pdf">Resume (one page, PDF)</a></li>
+          <li><a href="/priyansh-kansara-resume.pdf">Resume — AI Eval (PDF)</a></li>
+          <li><a href="/priyansh-kansara-resume-physical-ai.pdf">Resume — Physical AI &amp; C++ (PDF)</a></li>
           <li><a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a></li>
-          <li><a href="https://github.com/DawnofGenX?tab=repositories">all repositories</a></li>
         </ul>
       </section>
     </main>
 
     <footer class="footer">
       <div class="page">
-        <p>Priyansh Kansara — evaluation and verification tooling in Python. Evidence: <a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a>.</p>
+        <p>Priyansh Kansara — AI evaluation, inference reliability &amp; physical-AI precision. Evidence: <a href="https://github.com/DawnofGenX">github.com/DawnofGenX</a>.</p>
       </div>
     </footer>
   </body>
@@ -283,6 +285,14 @@ import { mergedPrs, tools, stats } from "../data/projects";
   .tool-card h3 { font-size: var(--t-lg); letter-spacing: -.018em; }
   .tool-card h3 a { text-decoration: none; }
   .tool-card h3 a:hover { text-decoration: underline; }
+  .tool-meta {
+    margin-top: var(--s-1); font-size: var(--t-xs); font-weight: 600;
+    color: var(--accent-ink); letter-spacing: .01em;
+  }
+  .sub-heading {
+    margin-top: var(--s-6); font-size: var(--t-lg); letter-spacing: -.018em;
+    font-weight: 650;
+  }
   .tool-card p {
     margin-top: var(--s-2); color: var(--ink-2);
     font-size: var(--t-sm); text-wrap: pretty;
