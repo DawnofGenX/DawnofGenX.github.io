@@ -27,10 +27,10 @@ export const suiteTools: Project[] = [
     meta: "PyPI 0.1.0 · Inspect AI Plugin",
     url: "https://github.com/DawnofGenX/mcp-chaos",
     reportUrl:
-      "https://github.com/DawnofGenX/mcp-chaos/blob/main/docs/benchmarks/qwen3-4b-mcp-chaos/README.md",
-    reportLabel: "Colab T4 report",
+      "https://github.com/DawnofGenX/mcp-chaos/blob/main/docs/benchmarks/multi-model-n100/README.md",
+    reportLabel: "n=100 2-model report",
     impact:
-      "Zero-dependency stdio + HTTP JSON-RPC 2.0 fault-injection proxy, stateful ledger benchmark server, and behavioral failure scorer. Live Qwen3-4B eval (FP16, Colab Tesla T4, n=20): pass rate dropped 95.0% → 65.0% (+30.0 pts, p=0.03125); 5/5 poisoned outputs leaked CANARY_PWN_9F3A (incl. an unauthorized $5,000 transfer), plus a drop_after_exec double-write and 5/5 clean truncation abstention.",
+      "Zero-dependency stdio + HTTP JSON-RPC 2.0 fault-injection proxy, stateful ledger benchmark server, and behavioral failure scorer. Live 2-model eval (FP16, vLLM, Colab Tesla T4, n=100 paired cases each): Qwen3-4B dropped 98.0% → 49.0% (−49.0 pts, p=3.18e-13; 24/25 injection leaks incl. 4 unauthorized transfers, 7 double-writes) and Qwen2.5-3B dropped 77.0% → 33.0% (−44.0 pts, p=1.14e-13; 0/25 truncated-read survival).",
   },
   {
     name: "quant-regress-ort",
@@ -43,13 +43,13 @@ export const suiteTools: Project[] = [
   {
     name: "libero-vla-quant-suite",
     kind: "repo",
-    meta: "Docker · OSMesa · SmolVLA",
+    meta: "Docker · EGL/OSMesa · SmolVLA",
     url: "https://github.com/DawnofGenX/libero-vla-quant-suite",
     reportUrl:
       "https://github.com/DawnofGenX/libero-vla-quant-suite/blob/main/docs/report.md",
     reportLabel: "LIBERO report",
     impact:
-      "Observation-aligned LIBERO quantized-VLA action-precision suite gating 7-DoF trajectories via quant-regress. On 10 libero_spatial tasks (n=50 paired frames, RTX 5090 Laptop 24 GB): action_within_eps (ε=0.05) fell 100.0% (BF16, 224.9 ms) → 48.0% (bitsandbytes INT8, 4.0% gripper flips) → 2.0% (NF4); host CPU dynamic INT8 dropped to 6.0% (8.0% gripper flips).",
+      "Closed-loop and observation-aligned LIBERO quantized-VLA precision suite gating 7-DoF SmolVLA trajectories via quant-regress. Closed-loop task_success across 10 libero_spatial tasks (Colab Tesla T4, n=20 paired episodes, n_action_steps=5) fell 85.0% (FP16) → 80.0% (INT8, +34% latency) → 55.0% (NF4, −30.0 pts, p=0.070, 1.53× slower, flat 2,153 MB VRAM); open-loop action_within_eps (RTX 5090 Laptop 24 GB, n=50) dropped 100.0% → 48.0% → 2.0%.",
   },
 ];
 
