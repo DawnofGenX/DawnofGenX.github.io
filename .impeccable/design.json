@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T09:26:00Z",
+  "title": "Design System: Priyansh Kansara — The Lab Ledger",
+  "extensions": {
+    "colorMeta": {
+      "emerald-signal": {
+        "role": "primary",
+        "displayName": "Emerald Signal",
+        "canonical": "#0d6f64",
+        "tonalRamp": [
+          "#06211e",
+          "#083631",
+          "#0b5f55",
+          "#0d6f64",
+          "#1b9284",
+          "#4eb5a8",
+          "#9fd7cf",
+          "#e8f6f2"
+        ]
+      },
+      "emerald-ink": {
+        "role": "primary",
+        "displayName": "Emerald Ink",
+        "canonical": "#0b5f55",
+        "tonalRamp": [
+          "#051e1b",
+          "#07312c",
+          "#094740",
+          "#0b5f55",
+          "#147e72",
+          "#47a89c",
+          "#9bd1ca",
+          "#e6f5f2"
+        ]
+      },
+      "emerald-wash": {
+        "role": "primary",
+        "displayName": "Emerald Wash",
+        "canonical": "#e8f6f2",
+        "tonalRamp": [
+          "#0b2b25",
+          "#14433a",
+          "#1f6154",
+          "#338575",
+          "#5aa899",
+          "#8ec9bd",
+          "#c2e5dd",
+          "#e8f6f2"
+        ]
+      },
+      "emerald-hairline": {
+        "role": "primary",
+        "displayName": "Emerald Hairline",
+        "canonical": "#b6e2d8",
+        "tonalRamp": [
+          "#0c2823",
+          "#153f38",
+          "#235c52",
+          "#377d71",
+          "#5ba396",
+          "#87c4b8",
+          "#b6e2d8",
+          "#eaf6f3"
+        ]
+      },
+      "mint-signal-dark": {
+        "role": "primary",
+        "displayName": "Mint Signal Dark",
+        "canonical": "#3ddc97",
+        "tonalRamp": [
+          "#08291b",
+          "#0d432c",
+          "#146342",
+          "#1f8a5d",
+          "#2eb77d",
+          "#3ddc97",
+          "#87ecc0",
+          "#ddf9ec"
+        ]
+      },
+      "mint-ink-dark": {
+        "role": "primary",
+        "displayName": "Mint Ink Dark",
+        "canonical": "#6ee7b7",
+        "tonalRamp": [
+          "#092a1e",
+          "#104531",
+          "#186447",
+          "#248b63",
+          "#3ab888",
+          "#6ee7b7",
+          "#a9f2d5",
+          "#e4fbf2"
+        ]
+      },
+      "pine-wash-dark": {
+        "role": "primary",
+        "displayName": "Pine Wash Dark",
+        "canonical": "#0e2a22",
+        "tonalRamp": [
+          "#071712",
+          "#0e2a22",
+          "#184236",
+          "#256150",
+          "#3a846f",
+          "#64a794",
+          "#9ecbc0",
+          "#e2f1ed"
+        ]
+      },
+      "pine-hairline-dark": {
+        "role": "primary",
+        "displayName": "Pine Hairline Dark",
+        "canonical": "#1d4c3c",
+        "tonalRamp": [
+          "#0a1f18",
+          "#123227",
+          "#1d4c3c",
+          "#2d6d57",
+          "#469177",
+          "#72b49d",
+          "#a8d3c4",
+          "#e3f2ec"
+        ]
+      },
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "#fbfbfd",
+        "tonalRamp": [
+          "#202024",
+          "#3d3d43",
+          "#5c5c64",
+          "#7d7d87",
+          "#a3a3ad",
+          "#c9c9d1",
+          "#e6e6ec",
+          "#fbfbfd"
+        ]
+      },
+      "paper-elevated": {
+        "role": "neutral",
+        "displayName": "Paper Elevated",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#242424",
+          "#404040",
+          "#5f5f5f",
+          "#808080",
+          "#a6a6a6",
+          "#cccccc",
+          "#ebebeb",
+          "#ffffff"
+        ]
+      },
+      "paper-sunken": {
+        "role": "neutral",
+        "displayName": "Paper Sunken",
+        "canonical": "#f2f2f5",
+        "tonalRamp": [
+          "#1f1f24",
+          "#3a3a42",
+          "#595963",
+          "#7a7a85",
+          "#9d9da8",
+          "#c2c2cc",
+          "#e0e0e7",
+          "#f2f2f5"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "#1d1d1f",
+          "#343438",
+          "#4e4e54",
+          "#6b6b73",
+          "#8d8d96",
+          "#b3b3bc",
+          "#d7d7de",
+          "#f1f1f4"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#3d3d42",
+        "tonalRamp": [
+          "#222226",
+          "#3d3d42",
+          "#55555c",
+          "#71717a",
+          "#91919b",
+          "#b5b5be",
+          "#d8d8df",
+          "#f1f1f4"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#5c5c63",
+        "tonalRamp": [
+          "#252529",
+          "#3f3f45",
+          "#5c5c63",
+          "#777780",
+          "#96969f",
+          "#b8b8c0",
+          "#dadadf",
+          "#f2f2f5"
+        ]
+      },
+      "rule-subtle": {
+        "role": "neutral",
+        "displayName": "Rule Subtle",
+        "canonical": "#e2e2e8",
+        "tonalRamp": [
+          "#232329",
+          "#3d3d47",
+          "#5c5c69",
+          "#7d7d8c",
+          "#a1a1af",
+          "#c4c4d0",
+          "#e2e2e8",
+          "#f4f4f7"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#c8c8d1",
+        "tonalRamp": [
+          "#222228",
+          "#3b3b45",
+          "#585866",
+          "#787887",
+          "#9b9ba8",
+          "#b3b3bf",
+          "#c8c8d1",
+          "#eeeef2"
+        ]
+      },
+      "obsidian-ground": {
+        "role": "neutral",
+        "displayName": "Obsidian Ground",
+        "canonical": "#0b0b0d",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#1f1f24",
+          "#373740",
+          "#545460",
+          "#767684",
+          "#9e9eab",
+          "#cacad2",
+          "#eeeef1"
+        ]
+      },
+      "obsidian-elevated": {
+        "role": "neutral",
+        "displayName": "Obsidian Elevated",
+        "canonical": "#141417",
+        "tonalRamp": [
+          "#141417",
+          "#28282e",
+          "#40404a",
+          "#5c5c69",
+          "#7d7d8c",
+          "#a3a3b0",
+          "#cdccd4",
+          "#efefef"
+        ]
+      },
+      "obsidian-sunken": {
+        "role": "neutral",
+        "displayName": "Obsidian Sunken",
+        "canonical": "#111114",
+        "tonalRamp": [
+          "#111114",
+          "#24242b",
+          "#3c3c46",
+          "#585866",
+          "#7a7a88",
+          "#a0a0ad",
+          "#cacad3",
+          "#eeeef2"
+        ]
+      },
+      "chalk-primary": {
+        "role": "neutral",
+        "displayName": "Chalk Primary",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "#222226",
+          "#3d3d43",
+          "#5c5c65",
+          "#7d7d88",
+          "#a2a2ac",
+          "#c7c7cf",
+          "#e3e3e9",
+          "#f5f5f7"
+        ]
+      },
+      "chalk-secondary": {
+        "role": "neutral",
+        "displayName": "Chalk Secondary",
+        "canonical": "#c9c9d0",
+        "tonalRamp": [
+          "#212126",
+          "#3a3a42",
+          "#575762",
+          "#767682",
+          "#9999a4",
+          "#b2b2bc",
+          "#c9c9d0",
+          "#eeeef1"
+        ]
+      },
+      "chalk-muted": {
+        "role": "neutral",
+        "displayName": "Chalk Muted",
+        "canonical": "#9a9aa4",
+        "tonalRamp": [
+          "#202026",
+          "#383842",
+          "#545462",
+          "#737382",
+          "#9a9aa4",
+          "#b4b4bd",
+          "#d2d2d9",
+          "#efeff2"
+        ]
+      },
+      "slate-rule-dark": {
+        "role": "neutral",
+        "displayName": "Slate Rule Dark",
+        "canonical": "#26262c",
+        "tonalRamp": [
+          "#19191e",
+          "#26262c",
+          "#3e3e48",
+          "#5a5a68",
+          "#7b7b8a",
+          "#a1a1af",
+          "#c9c9d2",
+          "#ededf1"
+        ]
+      },
+      "slate-rule-strong-dark": {
+        "role": "neutral",
+        "displayName": "Slate Rule Strong Dark",
+        "canonical": "#3a3a43",
+        "tonalRamp": [
+          "#1c1c21",
+          "#2c2c34",
+          "#3a3a43",
+          "#565664",
+          "#787887",
+          "#9f9fae",
+          "#c8c8d2",
+          "#ededf1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name (h1) only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section headings (h2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Benchmark ledger repository titles and sub-section headings."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Secondary verification and embedded tooling headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero positioning statement beneath the role descriptor."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Document base scale."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Benchmark summaries, PR descriptions, proof lines, and action links."
+      },
+      "mono-spec": {
+        "displayName": "Mono Spec",
+        "purpose": "Hero spec strip tabular values."
+      },
+      "mono-id": {
+        "displayName": "Mono Identifier",
+        "purpose": "PR IDs and inline code fragments."
+      },
+      "mono-meta": {
+        "displayName": "Mono Meta",
+        "purpose": "Concise package and runtime tags beneath ledger titles."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-ledger",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Smooth underline, border, color, skip-link, and report-arrow hover transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "48rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Pill",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "Soft emerald-tinted pill for primary email contact (44px minimum height).",
+      "html": "<a class=\"ds-action-primary\" href=\"mailto:pkansara0412@gmail.com\">pkansara0412@gmail.com</a>",
+      "css": ".ds-action-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--accent-ink, #0b5f55); background: var(--accent-wash, #e8f6f2); border: 1px solid var(--accent-line, #b6e2d8); text-decoration: none; transition: border-color .18s cubic-bezier(.22,1,.36,1), color .18s cubic-bezier(.22,1,.36,1); } .ds-action-primary:hover { border-color: var(--accent, #0d6f64); color: var(--accent-ink, #0b5f55); } .ds-action-primary:focus-visible { outline: 2px solid var(--accent, #0d6f64); outline-offset: 3px; } .ds-action-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Contact Pill",
+      "kind": "button",
+      "refersTo": "contact-pill",
+      "description": "Outlined pill link for LinkedIn, resumes, and GitHub profile.",
+      "html": "<a class=\"ds-contact-pill\" href=\"/priyansh-kansara-resume.pdf\">Resume — AI Eval (PDF)</a>",
+      "css": ".ds-contact-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--accent-ink, #0b5f55); background: transparent; border: 1px solid var(--line-strong, #c8c8d1); text-decoration: none; transition: border-color .18s cubic-bezier(.22,1,.36,1), color .18s cubic-bezier(.22,1,.36,1); } .ds-contact-pill:hover { border-color: var(--accent, #0d6f64); color: var(--ink, #1d1d1f); } .ds-contact-pill:focus-visible { outline: 2px solid var(--accent, #0d6f64); outline-offset: 3px; } .ds-contact-pill:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Inline Code Token",
+      "kind": "chip",
+      "refersTo": "inline-code",
+      "description": "Sunken monospace chip for package names, versions, and exit codes.",
+      "html": "<code class=\"ds-inline-code\">quant-regress v2.1.0</code>",
+      "css": ".ds-inline-code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.86em; color: var(--ink, #1d1d1f); background: var(--bg-sunken, #f2f2f5); border: 1px solid var(--line, #e2e2e8); border-radius: 4px; padding: 0.06em 0.34em; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Skip Link",
+      "kind": "nav",
+      "refersTo": "skip-link",
+      "description": "Keyboard-accessible jump link elevated on focus.",
+      "html": "<a class=\"ds-skip-link\" href=\"#main\">Skip to content</a>",
+      "css": ".ds-skip-link { display: inline-block; background: var(--bg-elev, #ffffff); border: 1px solid var(--line-strong, #c8c8d1); border-radius: 6px; padding: 0.65rem 1rem; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--accent-ink, #0b5f55); text-decoration: none; } .ds-skip-link:hover { color: var(--ink, #1d1d1f); } .ds-skip-link:focus-visible { outline: 2px solid var(--accent, #0d6f64); outline-offset: 3px; } .ds-skip-link:active { border-color: var(--accent, #0d6f64); }"
+    },
+    {
+      "name": "Benchmark Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Signature hairline-divided repository entry with optional report link and diagonal SVG arrow.",
+      "html": "<div class=\"ds-ledger-row\"><div class=\"ds-ledger-id\"><a class=\"ds-ledger-title\" href=\"#\">quant-regress</a><p class=\"ds-ledger-meta\">PyPI 2.1.0 · Zero-GPU CI Gate</p><a class=\"ds-report-link\" href=\"#\"><span>BFCL v4 report</span><svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 11.5 11.5 4.5\"/><path d=\"M6 4.5h5.5V10\"/></svg></a></div><p class=\"ds-ledger-impact\">Pure-Python + NumPy paired statistical regression gate (0/1/2 exit codes, GitHub Action, JUnit XML).</p></div>",
+      "css": ".ds-ledger-row { display: grid; grid-template-columns: minmax(14rem, 17rem) 1fr; gap: 1.5rem; align-items: baseline; padding: 1.5rem 0; border-top: 1px solid var(--line-strong, #c8c8d1); border-bottom: 1px solid var(--line, #e2e2e8); font-variant-numeric: tabular-nums; } .ds-ledger-title { display: block; font-family: 'Newsreader', Georgia, serif; font-size: 1.375rem; font-weight: 500; line-height: 1.2; letter-spacing: -.018em; color: var(--ink, #1d1d1f); text-decoration: none; } .ds-ledger-title:hover { color: var(--accent-ink, #0b5f55); text-decoration: underline; text-decoration-color: var(--accent, #0d6f64); } .ds-ledger-title:focus-visible { outline: 2px solid var(--accent, #0d6f64); outline-offset: 3px; border-radius: 3px; } .ds-ledger-meta { margin: 0.3rem 0 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-ink, #0b5f55); } .ds-report-link { margin-top: 0.35rem; display: inline-flex; align-items: center; gap: 0.28rem; min-height: 44px; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.8125rem; font-weight: 600; color: var(--ink-3, #5c5c63); text-decoration-color: var(--line-strong, #c8c8d1); text-underline-offset: .22em; } .ds-report-link:hover { color: var(--accent-ink, #0b5f55); text-decoration-color: var(--accent, #0d6f64); } .ds-report-link:hover .ds-arrow { transform: translate(1.5px, -1.5px); } .ds-report-link:focus-visible { outline: 2px solid var(--accent, #0d6f64); outline-offset: 3px; border-radius: 3px; } .ds-report-link:active { color: var(--ink, #1d1d1f); } .ds-arrow { transition: transform .18s cubic-bezier(.22,1,.36,1); } .ds-ledger-impact { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; line-height: 1.62; color: var(--ink-2, #3d3d42); max-width: 64ch; }"
+    },
+    {
+      "name": "Upstream PR Index Row",
+      "kind": "custom",
+      "refersTo": "pr-row",
+      "description": "Compact hairline-divided two-column row mapping a mono PR identifier to its concise impact.",
+      "html": "<div class=\"ds-pr-row\"><a class=\"ds-pr-id\" href=\"#\">tox-dev/filelock#827</a><span class=\"ds-pr-impact\">Fixes the read-lock schema probe on older SQLite backends.</span></div>",
+      "css": ".ds-pr-row { display: grid; grid-template-columns: minmax(15rem, 19rem) 1fr; gap: 1.25rem; align-items: baseline; padding: 0.78rem 0; border-bottom: 1px solid var(--line, #e2e2e8); font-variant-numeric: tabular-nums; } .ds-pr-id { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 500; color: var(--accent-ink, #0b5f55); text-decoration: none; overflow-wrap: anywhere; } .ds-pr-id:hover { color: var(--ink, #1d1d1f); text-decoration: underline; text-decoration-color: var(--accent, #0d6f64); } .ds-pr-id:focus-visible { outline: 2px solid var(--accent, #0d6f64); outline-offset: 3px; border-radius: 3px; } .ds-pr-id:active { color: var(--ink, #1d1d1f); } .ds-pr-impact { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2, #3d3d42); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Ledger",
+    "overview": "The portfolio treats engineering evidence like a calibrated lab notebook: quiet surfaces, crisp typographic hierarchy, strict horizontal hairline rules, and zero decorative ornament. Editorial display serifs anchor identity and sections, technical sans carries analytical prose within a 64ch measure, and tabular monospace isolates versions, PR IDs, and telemetry.\n\nStructural separation relies on 1px horizontal rules and generous vertical whitespace rather than boxed cards, drop shadows, or eyebrow kickers. Light (`#fbfbfd`) and dark (`#0b0b0d`) modes share full WCAG AA parity via `prefers-color-scheme`.\n\nConfirmed visual rejections: shadowed rounded card-grid stacks, kicker/eyebrow pills above headings, one-sided left accent bars on lists, gradient text, and monospace as decorative costume.",
+    "keyCharacteristics": [
+      "Self-hosted variable fonts in `public/fonts/`: `Newsreader` (display), `IBM Plex Sans` (body), and `JetBrains Mono` (code/IDs/metrics).",
+      "Flat, zero-shadow hierarchy built from 1px horizontal rules (`--line` and `--line-strong`).",
+      "Dual-ground light and dark parity anchored by one calibrated emerald-teal accent family.",
+      "Direct, high-contrast interactive states with 44px minimum touch targets on primary and contact links."
+    ],
+    "rules": [
+      {
+        "name": "The Calibrated Emerald Rule",
+        "body": "Reserve the emerald-teal accent strictly for interactive links, keyboard focus rings, caret color, selection wash, and concise role/metadata tags — never flood large backgrounds or decorative blocks with accent chroma.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Ground Parity Rule",
+        "body": "Every light-mode neutral and accent token maps one-to-one to a dark-mode counterpart via `@media (prefers-color-scheme: dark)`; maintain at least 4.5:1 contrast for body copy and 3:1 for large display text in both modes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Apply `font-variant-numeric: tabular-nums` to spec strip values, benchmark narratives, metadata lines, and PR identifiers so numbers align cleanly; restrict `JetBrains Mono` to real identifiers, versions, code, and measurements.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Ledger Rule",
+        "body": "Never add decorative `box-shadow` cards, colored halos, or elevated list-item panels; distinguish interactive priority using hairline contrast (`--line-strong` vs `--line`), emerald-wash tinting, and crisp underline transitions.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every font self-hosted in `public/fonts/` with `font-display: swap` and variable weight range `400 700` (`Newsreader`, `IBM Plex Sans`, `JetBrains Mono`).",
+      "Do separate benchmark entries, PR rows, and Approach items with `1px` horizontal hairlines (`--line` and `--line-strong`) and generous top spacing above section headings (`clamp(3rem, 6.5vw, 4.5rem)`).",
+      "Do maintain exact light/dark token parity inside `@media (prefers-color-scheme: dark)` and theme browser surfaces (`::selection`, `caret-color`, `scrollbar-color`, `:focus-visible`).",
+      "Do keep interactive primary links and report links at `min-height: 44px` and wrap reading prose to `64ch` with `tabular-nums`.",
+      "Do draw UI arrows as crisp inline SVG strokes matching text weight instead of Unicode glyphs."
+    ],
+    "donts": [
+      "Don't place an eyebrow or kicker pill above `h1` or section headings.",
+      "Don't enclose benchmark items, secondary tools, or PR rows in shadowed rounded card boxes (`box-shadow` is banned on content surfaces).",
+      "Don't add one-sided left vertical border stripes (`border-left: 3px`) to lists or callouts.",
+      "Don't substitute overused system or trend sans fonts (`Inter`, `Roboto`, `Plus Jakarta Sans`, `Space Grotesk`) for the committed `Newsreader` + `IBM Plex Sans` pairing.",
+      "Don't use `JetBrains Mono` outside code tokens, package versions, PR IDs, or quantitative telemetry."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "e9b23867f53078ddf4e0a40d38abaadd3df4dcf61e4595a1a2d9ce4d2f752fdf"
+  }
+}
